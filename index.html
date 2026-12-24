@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>Travel sleep</title>
+<meta name="claude:search" content="移動中や旅先で眠るための日本語アプリ。電車、飛行機、高速バス・夜行バス、船、宿から選び、登録した路線や時間から起きる時刻を決め、イヤホンだけにBGMとアラームを流す。睡眠用BGM6曲、深く眠るための8つの音、本物の録音による自然音、楽器の音楽、環境音、自分の音源、眠りの記録、使い方つき。選んだ乗り物や宿の窓辺が背景になり、景色は時刻に合わせて朝焼け、昼、夕焼け、夜に変わり、金色の円形タイマーを置いた画面。睡眠タイマー、降車アラームとも呼べる。">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#020b2b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="format-detection" content="telephone=no"><meta name="apple-mobile-web-app-title" content="Travel sleep">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#020b2b;--ink:#f7f1e8;--soft:#b3bfe4;--gold:#f8d890;--gold2:#e3b765;--card:#172765;--in:#06123acc;--line:#7488cc55;--navy:#0b1a4a;--serif:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP","Hiragino Sans",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}.n{font-family:var(--serif);font-weight:500;font-variant-numeric:lining-nums tabular-nums}
+button,input,select{font:inherit;color:inherit}
+button,.fl0{min-height:44px;border:1px solid var(--line);background:#101f5599;border-radius:22px;padding:8px 18px;cursor:pointer}
+button[aria-pressed=true]{background:#f8d89017;box-shadow:0 0 12px #f8d89030;border-color:var(--gold);color:var(--gold);font-weight:700}button:disabled{opacity:.45;cursor:default}
+input[type=time],input[type=text],input[type=number],input[type=url],select{width:100%;height:48px;background:var(--in);border:1px solid var(--line);border-radius:12px;padding:0 12px}option,optgroup{background:var(--navy);color:var(--ink)}
+input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+svg.i{width:24px;height:24px;fill:currentColor;flex:none;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.soft{color:var(--soft);font-size:14px}
+#skb{margin-top:14px}#skb .soft{margin:8px 0 0}#skc{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:6px}#skc button{padding:8px 2px;font-size:15px;min-width:0;min-height:44px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="train" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8 2h8a4 4 0 0 1 4 4v9a3 3 0 0 1-3 3l2 3h-2.4l-.7-1H8.1l-.7 1H5l2-3a3 3 0 0 1-3-3V6a4 4 0 0 1 4-4Zm-1 4v5h10V6a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1Zm1 7.200a1.300 1.300 0 1 0 0 2.600 1.300 1.300 0 0 0 0-2.600Zm8 0a1.300 1.300 0 1 0 0 2.600 1.300 1.300 0 0 0 0-2.600Z"/></symbol>
+<symbol id="air" viewBox="0 0 24 24"><path d="M21.600 2.400c-1-1-2.800-.6-4 .6l-3.700 3.700L4.600 4.200 2.900 5.900l7.700 4.100-3.900 3.900-2.900-.5L2.400 14.800l4.100 2.700 2.700 4.100 1.400-1.400-.5-2.900 3.900-3.900 4.100 7.700 1.700-1.700-2.500-9.300 3.700-3.700c1.200-1.200 1.600-3 .6-4Z"/></symbol>
+<symbol id="bus" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7 2h10a3 3 0 0 1 3 3v2h1.500v5H20v6a2 2 0 0 1-1 1.700V22h-3v-2H8v2H5v-2.300A2 2 0 0 1 4 18v-6H2.500V7H4V5a3 3 0 0 1 3-3Zm-.5 4.500V13h11V6.500h-11ZM8 15a1.300 1.300 0 1 0 0 2.600A1.300 1.300 0 0 0 8 15Zm8 0a1.300 1.300 0 1 0 0 2.600 1.300 1.300 0 0 0 0-2.600ZM9 3.700v1.300h6V3.700H9Z"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1.500A7.500 7.500 0 0 0 4.500 9c0 5.300 7.500 13.500 7.500 13.500S19.500 14.300 19.500 9A7.500 7.500 0 0 0 12 1.500Zm0 4.700a2.800 2.800 0 1 1 0 5.600 2.800 2.800 0 0 1 0-5.600Z"/></symbol>
+<symbol id="ship" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M10 1.500h4V4h3.500a1 1 0 0 1 1 1v4.800l2.700 1a1 1 0 0 1 .6 1.300L19.900 17c-1.100 0-1.700-.4-2.500-.9-1.500-1-3.300-1-4.700 0-.9.600-1.400.9-2.400.9s-1.600-.4-2.400-.9c-1.200-.8-2.600-1-3.800-.5L2.200 12a1 1 0 0 1 .6-1.200l2.700-1V5a1 1 0 0 1 1-1H10V1.500ZM7.500 6v3.100L12 7.500l4.500 1.600V6h-9Z"/><path fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" d="M2 20.500c1.700 0 2-1.200 3.700-1.200s2 1.200 4.200 1.200 2.300-1.200 4.200-1.200 2.300 1.200 4.200 1.200 2-1.200 3.700-1.200"/></symbol>
+<symbol id="bed" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7 2h10v7h5v13h-8.500v-4h-3v4H2V9h5V2Zm2.500 3v2h2V5h-2Zm3.500 0v2h2V5h-2ZM9.500 9v2h2V9h-2ZM13 9v2h2V9h-2Zm-3.500 4v2h2v-2h-2Zm3.500 0v2h2v-2h-2Zm-8.500-1v2h1.500v-2H4.500Zm0 4v2h1.500v-2H4.500ZM18 12v2h1.500v-2H18Zm0 4v2h1.500v-2H18Z"/></symbol>
+<symbol id="tm" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 3a9 9 0 1 1-6.400 2.600M12 3v3M12 12 7.500 8.500"/></symbol>
+<symbol id="note" viewBox="0 0 24 24"><path d="M8 5.500 21 3v12.500a3.300 3 0 1 1-2-2.700V8L10 9.700V18a3.300 3 0 1 1-2-2.700V5.500Z"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M11 3a9 9 0 1 0 10 11.500A7.500 7.500 0 0 1 11 3Z"/><path d="m18 3 .9 2.600 2.600.9-2.600.9L18 10l-.9-2.600-2.600-.9 2.600-.9Z"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4.200v15.600a1 1 0 0 0 1.500.8l12.500-7.800a1 1 0 0 0 0-1.700L7.500 3.400a1 1 0 0 0-1.500.8Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.500 1.800 11.300l1.300 1.500L4.500 11.600V21h15v-9.400l1.400 1.200 1.300-1.500L19 8.500V4h-2.500v2.400L12 2.500ZM10 14h4v7h-4v-7Z"/></symbol>
+<symbol id="log" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" d="M8 4H6a1.500 1.500 0 0 0-1.500 1.500v14A1.500 1.500 0 0 0 6 21h12a1.500 1.500 0 0 0 1.500-1.500v-14A1.500 1.500 0 0 0 18 4h-2M9 2.500h6v3H9zM8.500 10h7M8.500 13.500h7M8.500 17h4"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round" d="m10 2.500-.5 2.700-2 1.100L4.900 5.400l-2 3.500L5 10.700v2.600l-2.100 1.800 2 3.500 2.600-.9 2 1.100.5 2.700h4l.5-2.700 2-1.100 2.600.9 2-3.500-2.100-1.800v-2.600l2.100-1.800-2-3.500-2.600.9-2-1.100-.5-2.700Z"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.800"/></symbol>
+<symbol id="sl" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" d="M2 6h11M18 6h4M2 12h3M10 12h12M2 18h9M16 18h6"/><g fill="none" stroke="currentColor" stroke-width="1.800"><circle cx="15.500" cy="6" r="2.300"/><circle cx="7.500" cy="12" r="2.300"/><circle cx="13.500" cy="18" r="2.300"/></g></symbol>
+<symbol id="hlp" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" d="M8 8.500a4 4 0 1 1 6 3.500c-1.300.8-2 1.500-2 3"/><circle cx="12" cy="19" r="1.500"/></symbol>
+<symbol id="trash" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" d="M4 6.500h16M9.500 6V4h5v2M6.500 6.500 7.300 20h9.400l.8-13.500M10.200 10.500v5.500M13.800 10.500v5.500"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.200" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.800" stroke-linecap="round" d="M2 5h20M2 12h20M2 19h20"/></symbol>
+<symbol id="vlo" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3Z"/><path fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" d="M15.500 9.500a4 4 0 0 1 0 5"/></symbol>
+<symbol id="vhi" viewBox="0 0 24 24"><path d="M2 9v6h4l5 4V5L6 9H2Z"/><path fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" d="M14.500 9.500a4 4 0 0 1 0 5M17.500 7a8 8 0 0 1 0 10"/></symbol>
+<linearGradient id="gg" x1="0" x2="1" y2="1"><stop stop-color="#fff0c4"/><stop offset="1" stop-color="#e2b765"/></linearGradient>
+</defs></svg>
+<style>
+#sky{position:fixed;inset:0;z-index:-1;background:#020b2b}#sky svg{position:absolute;inset:0;width:100%;height:100%;display:block}.shoot{animation:sh 14s linear infinite}@keyframes sh{0%,92%{transform:translate(70px,-32px);opacity:0}94%{opacity:1}98%,100%{transform:translate(-40px,18px);opacity:0}}
+header{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));text-align:center}
+header button{border:1px solid #7488cc33;background:#14235acc;border-radius:50%;padding:0;display:grid;place-items:center;width:48px;height:48px}h1{font:700 34px/1.2 var(--serif);display:inline-flex;gap:4px}h1 svg{color:var(--gold);width:24px;margin-top:-6px}header p{line-height:1.4}
+main{max-width:1080px;margin:auto;padding:16px max(16px,env(safe-area-inset-right)) 190px max(16px,env(safe-area-inset-left))}
+main>section{display:grid;gap:16px;align-items:start;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){main>section{grid-template-columns:repeat(2,minmax(0,1fr))}.wide{grid-column:1/-1}}
+.card{background:linear-gradient(160deg,#1d2c6be6,#0b1846eb 45%,#111f59e6);border:1px solid var(--line);border-radius:22px;padding:18px}.card>h2{display:flex;gap:10px;align-items:center;font:500 20px/1.35 var(--serif);margin-bottom:16px}.card>h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#f8d89066,transparent)}.card>h2 svg{color:var(--gold)}
+.f{display:grid;gap:16px}.f label,.lab{font-size:15px;font-weight:700;display:block;margin-bottom:6px}
+#env{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}#env button{grid-column:span 2}#env button:nth-child(n+4){grid-column:span 3}@media(min-width:620px){#env{grid-template-columns:repeat(5,minmax(0,1fr))}#env button:nth-child(n){grid-column:auto}}#env button{display:grid;justify-items:center;gap:6px;padding:14px 2px;font-size:13px;line-height:1.35;color:var(--soft);border-radius:18px;background:linear-gradient(#1c2d6b99,#0d1b4e99)}#env span{word-break:keep-all}#env svg{width:36px;height:36px}#env [aria-pressed=true]{color:var(--gold);background:linear-gradient(#4a4a6699,#2a2f5599);box-shadow:0 0 14px #f8d89040}
+</style>
+<div id="sky" aria-hidden="true"></div>
+<style>
+#scene{position:fixed;inset:0;z-index:-1;overflow:hidden}#scene.off{display:none}
+.stage{position:absolute;top:0;left:50%;width:max(166.351vh,100vw);width:max(166.351lvh,100vw);aspect-ratio:1404/844;transform:translateX(-50%);opacity:0;transition:opacity 1s;overflow:hidden}.stage.on{opacity:1}
+.stage>*,.rock>*,.bob>*{position:absolute;max-width:none}.stage img{display:block}
+.fl{left:0;background-repeat:repeat-x;animation:fl2 var(--t) linear var(--d) infinite;will-change:transform}@keyframes fl2{to{transform:translate3d(var(--w),0,0)}}
+.car{left:0;width:100%;height:4%;animation:cg var(--t) linear var(--d) infinite;will-change:transform}.car img{position:absolute;left:0;top:0}@keyframes cg{from{transform:translate3d(88%,0,0)}to{transform:translate3d(8%,0,0)}}.back{animation-direction:reverse}
+.glass{inset:6% 0 56%;background:repeating-linear-gradient(118deg,#dfe8ff00 0 90px,#dfe8ff0b 110px 150px,#dfe8ff00 170px 190px,#dfe8ff08 200px 214px,#dfe8ff00 230px 420px)}
+.pass{background-image:radial-gradient(30% 46% at 48.500% 14%,#ffc67a30,#ffc67a12 50%,#ffc67a00);background-repeat:repeat-x}
+.blink{left:49.150%;top:26.400%;width:2.200%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(#ffe2d8 0 5%,#ff5a3ab0 12%,#ff5a3a3a 34%,#ff5a3a00 70%);animation:bk 2.600s linear infinite}@keyframes bk{0%,7%{opacity:1}16%,100%{opacity:.1}}
+.rock{inset:0;transform-origin:48.600% 24%;animation:rk 13s ease-in-out infinite alternate;will-change:transform}@keyframes rk{from{transform:rotate(-1.300deg) translateY(-.3%)}to{transform:rotate(1.300deg) translateY(.4%)}}
+.isle{inset:0;animation:il 190s linear -42s infinite}.isle>*,.gl>*,.pl>*{position:absolute;max-width:none}@keyframes il{0%{transform:translate3d(9%,0,0)}75%,100%{transform:translate3d(-17%,0,0)}}
+.gl{left:0;width:100%;height:5%;animation:gf var(--t) linear var(--d) infinite}.gl i{left:0;aspect-ratio:1;background-size:1200% 100%;animation:gs .8s steps(12) infinite,gu 5s ease-in-out infinite alternate}@keyframes gf{0%{transform:translate3d(40%,8%,0)}42%{transform:translate3d(48%,-14%,0)}72%,100%{transform:translate3d(56.500%,-30%,0)}}@keyframes gs{to{background-position:109.0909% 0}}@keyframes gu{from{translate:0 -14%}to{translate:0 16%}}
+.gb{animation-name:gr}.gb i{scale:-1 1}@keyframes gr{0%{transform:translate3d(57%,0,0)}26%,100%{transform:translate3d(39%,-40%,0)}}.p-n .gl{opacity:.62}
+.pl{left:0;top:14.200%;width:100%;height:3%;animation:pf var(--t) linear var(--d) infinite}.pl img{left:0;top:0;width:2.700%;rotate:4deg}.pl b{left:2.300%;top:42%;width:9%;height:7%;border-radius:9px;background:linear-gradient(90deg,#ffffffb0,#fff0);rotate:4deg;transform-origin:0 50%}.p-n .pl b{opacity:.12}.pl u{left:1.300%;top:52%;width:.340%;aspect-ratio:1;border-radius:50%;background:#ff6a50;box-shadow:0 0 5px 2px #ff5a3a90;animation:bk 1.300s linear infinite}.p-d .pl u{display:none}@keyframes pf{0%{transform:translate3d(56.500%,60%,0)}44%,100%{transform:translate3d(29%,-50%,0)}}
+.beam{left:41.500%;top:18.300%;width:10.800%;height:3.600%;clip-path:polygon(100% 45%,100% 55%,0 100%,0 0);background:linear-gradient(90deg,#fff0c400,#fff0c478);animation:bm 9s ease-in-out infinite}@keyframes bm{0%,60%,100%{opacity:0}28%{opacity:.9}}
+.tower{animation:tr 290s linear infinite}@keyframes tr{from{transform:translateX(110%)}to{transform:translateX(-260%)}}.m1{opacity:.7}.m2{margin-top:2.200%;opacity:.45}
+.lamp{left:60.600%;top:14.500%;width:20%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(#ffc67a30,#ffc67a10 40%,#ffc67a00 70%);animation:tw 7s ease-in-out infinite alternate}.l2{left:35.100%;top:47.500%;width:26%}@keyframes tw{from{opacity:.35}to{opacity:1}}.p-d .lamp,.p-a .lamp{display:none}.p-d .m1{opacity:.35}.p-d .m2{opacity:.2}.p-d .blink{opacity:.4}
+#scene::after{content:"";position:absolute;inset:0;background:linear-gradient(#020b2be8,#020b2ba8 7%,#020b2b26 14%,#020b2b00 34%,#020b2b59 60%,#020b2bb3)}
+#view{height:clamp(150px,27vh,270px);grid-column:1/-1}
+</style><div id="scene" aria-hidden="true"></div>
+<header><button id="hbtn" aria-label="使い方を開く"><svg class="i"><use href="#hlp"/></svg></button><div><h1><span id="hn">Travel sleep</span><svg class="i"><use href="#moon"/></svg></h1><p class="soft" id="hs1">旅先での心地よい睡眠をサポート</p></div><button id="bgmb" aria-label="アプリのBGM" aria-pressed="false"><svg class="i"><use href="#note"/></svg></button></header>
+<main>
+<section id="t-home" aria-label="おやすみ"><div id="view" aria-hidden="true"></div>
+<div class="card wide"><h2><svg class="i"><use href="#log"/></svg>移動・宿泊環境を選択</h2><div id="env"></div><div id="skb"><span class="lab" id="skl">窓の外</span><div id="skc" class="seg" role="group" aria-labelledby="skl"></div><p class="soft" id="skn" aria-live="polite"></p></div></div>
+<style>
+#dial{position:relative;width:min(100%,330px);aspect-ratio:1;margin:0 auto 12px;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center}#dial>svg.r{position:absolute;inset:0;width:100%;height:100%;overflow:visible}#dial>*{position:relative}
+#dial .m{width:44px;height:44px;fill:url(#gg)}#dur{font-size:clamp(42px,13vw,56px);line-height:1.1;color:var(--ink)}#wk{line-height:1.3;color:#dfe5fa}
+#mode{justify-content:center;max-width:245px;gap:6px}#mode button{padding:6px 12px;font-size:14px}#why{text-align:center}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--gold);text-decoration:underline;text-underline-offset:4px}details>*+*{margin-top:10px}
+#plan{list-style:none;padding:0;margin:0}#plan li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:4px 12px;padding-block:9px;border-bottom:1px solid var(--line)}#plan .n{font-size:20px;line-height:1.3}#plan i{display:block;height:8px;border-radius:4px;background:#8494c4;margin-top:4px;min-width:4px}#plan .z i{background:var(--gold)}
+</style>
+<div class="card"><h2><svg class="i"><use href="#tm"/></svg>タイマー設定</h2>
+<div id="dial"><svg class="r" viewBox="0 0 330 330" aria-hidden="true"><circle cx="165" cy="165" r="153" fill="none" stroke="#6f82c84d" stroke-width="5"/><circle id="arc" cx="165" cy="165" r="153" fill="none" stroke="url(#gg)" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 165 165)"/><g id="knob"><circle cx="165" cy="12" r="30" fill="#0000" pointer-events="all"/><circle cx="165" cy="12" r="15" fill="#f8d890" opacity=".22"/><circle cx="165" cy="12" r="8" fill="#ffeab8"/></g><g fill="#f8d890"><path d="m282 34 3 9 9 3-9 3-3 9-3-9-9-3 9-3zM12 236l2.500 7 7 2.500-7 2.500-2.500 7-2.500-7-7-2.500 7-2.500zM300 280l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><g opacity=".6"><circle cx="50" cy="38" r="2"/><circle cx="20" cy="80" r="1.500"/><circle cx="326" cy="100" r="1.500"/><circle cx="60" cy="308" r="2"/></g></g></svg>
+<svg class="m"><use href="#moon"/></svg><div class="n" id="dur"></div><p id="wk"></p></div><div class="seg" id="mode"></div>
+<p class="soft" id="why"></p><details><summary>今回の予定を見る</summary><ol id="plan"></ol></details></div>
+<style>
+.rt{border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden;background:var(--in)}.rt>button{width:100%;border:0;border-radius:0;text-align:left;padding:12px 16px;background:none}.rt b{display:block;font-size:18px;line-height:1.35;overflow-wrap:anywhere}.rt.on{border-color:var(--gold);background:#f8d8901f}.rt .chips{padding:0 12px 12px}
+#rf{display:grid;gap:16px;border:1px solid var(--line);border-radius:14px;padding:16px;background:#17244acc}h3{font:500 19px/1.4 var(--serif)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hm{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;gap:8px;align-items:center}.br{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;margin-bottom:8px}
+.ok,.go{background:radial-gradient(90% 160% at 50% 0,#fdeec2,#f0cb82 60%,#e6bb6c);color:#0c1a48;font-weight:700;border:0}#ferr,#merr{background:#fff;color:#8a1230;padding:8px 12px;border-radius:10px;font-weight:700;margin-bottom:8px}
+</style>
+<div class="card"><h2><svg class="i"><use id="tic" href="#bus"/></svg><span id="tt"></span></h2><div class="f">
+<div class="f" id="trip"><div><div id="rl"></div><button id="undo" hidden>削除を取り消す</button> <button id="radd"><svg class="i"><use href="#plus"/></svg>路線を登録する</button></div>
+
+
+<div class="chips" id="deps"></div><div class="chips"><button id="now">今、出発した</button><button id="learn" hidden></button></div>
+<div class="pair"><div><label for="dep">出発</label><input type="time" id="dep"></div><div><label for="arr">到着</label><input type="time" id="arr"></div></div>
+<details id="more"><summary>降りる場所・途中の休憩</summary><div class="f"><div><label for="stop">降りる場所</label><input type="text" id="stop" maxlength="24" placeholder="登録した路線なら空欄で大丈夫" autocomplete="off"></div>
+<div><span class="lab">途中の休憩</span><div id="brs"></div><button id="addb">休憩を追加</button></div></div></details></div>
+<div id="bedf"><label for="bed">朝、起きる時刻</label><input type="time" id="bed"><p class="soft" style="margin-top:8px">「朝まで」を選ぶと、この時刻に起こします。30分や1時間を選ぶと、短い仮眠のタイマーになります。</p></div></div></div>
+<style>
+.ls{display:grid}.ls>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding-block:4px}.ls>div:last-child{border:0}
+.ls .s{border-radius:14px;padding-inline:12px;display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;background:none;border:1px solid transparent;min-height:54px;font-weight:500}.ls .s svg.i{width:20px;color:var(--soft)}.ls .s small{display:block;font-size:13px;line-height:1.4;color:var(--soft);font-weight:400}.ls .s[aria-pressed=true]{background:#f8d8902b;border-color:var(--gold);color:var(--ink)}.ls .s[aria-pressed=true] svg.i{color:var(--gold)}
+.wv{display:flex;gap:3px;align-items:center;height:28px}.wv i{width:3px;border-radius:2px;background:var(--gold2)}.playing .wv i{animation:wv 1.100s ease-in-out infinite alternate}@keyframes wv{to{transform:scaleY(.35)}}
+.vol{display:grid;grid-template-columns:24px minmax(0,1fr) 24px;gap:12px;align-items:center;color:var(--gold);margin-top:10px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;--p:40%;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--gold) var(--p),#8494c466 var(--p))}input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--gold) var(--p),#8494c466 var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-13px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffeab8' stroke='%23e2b765' stroke-linejoin='round' d='m12 1.500 3.200 6.900 7.500.9-5.500 5.100 1.500 7.400-6.700-3.700-6.700 3.700 1.500-7.400L1.300 9.300l7.500-.9Z'/%3E%3C/svg%3E") center/contain no-repeat}
+input[type=range]::-moz-range-thumb{border:0;width:32px;height:32px;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffeab8' stroke='%23e2b765' stroke-linejoin='round' d='m12 1.500 3.200 6.900 7.500.9-5.500 5.100 1.500 7.400-6.700-3.700-6.700 3.700 1.500-7.400L1.300 9.300l7.500-.9Z'/%3E%3C/svg%3E") center/contain no-repeat}
+#prepl label{display:flex;gap:12px;align-items:center;min-height:48px;border-bottom:1px solid var(--line);cursor:pointer}#prepl label:last-child{border:0}
+</style>
+<style>
+.mp svg{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#030d33}#wt{font:500 20px/1.5 var(--serif)}#gerr{background:#fff;color:#8a1230;padding:8px 12px;border-radius:10px;font-weight:700}
+.big3.g .n{font-size:22px}.ck{display:flex!important;gap:12px;align-items:center;min-height:44px;cursor:pointer;margin:0!important}
+</style>
+<div class="card wide" id="gcard"><h2><svg class="i"><use href="#pin"/></svg>走っている道</h2><div class="f">
+<div class="mhd"><b id="mrt"></b><span id="mtag"></span></div><div id="via" role="group" aria-label="通る路線" hidden></div><p id="wt" aria-live="off"></p>
+<div id="mapbox"><div id="map" role="img" aria-label="乗り物が走る地図"><p id="mld">地図を用意しています…</p><div class="mz"><button id="mbig" aria-label="地図を大きく開く"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button><button id="mplus" aria-label="拡大"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button id="mminus" aria-label="縮小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div><div class="mb"><button id="mfol">乗り物を追う</button><button id="mall">全体を見る</button></div><p id="mcr">国土数値情報(国土交通省)を加工 / © OpenStreetMap contributors</p></div></div>
+<div class="mbar"><i id="mpr"></i></div><div class="big3 g" id="g3"></div>
+<p id="gerr" role="alert" hidden></p><div class="chips"><button id="mplay">走る様子を再生</button><button id="gon">GPSの位置に合わせる</button><button id="gset2" hidden>ここを降りる場所として覚える</button></div>
+<label class="ck" id="nck">降りる場所に近づいたら、時刻より早くても起こす<input type="checkbox" role="switch" id="near"></label><p class="soft" id="gn2"></p></div></div>
+<dialog id="mdl" aria-label="大きな地図"></dialog>
+<div class="card"><h2><svg class="i"><use href="#note"/></svg>環境音・BGM</h2><div class="ls" id="hs"></div><div class="vol"><svg class="i"><use href="#vlo"/></svg><input type="range" id="vol2" min="0" max="100" aria-label="音量"><svg class="i"><use href="#vhi"/></svg></div><button id="all">すべての音源を見る</button></div>
+<div class="card"><h2><svg class="i"><use href="#moon"/></svg>目を閉じる前に</h2><div id="prepl"></div></div>
+</section>
+<style>
+#mf{position:absolute;opacity:0;width:1px;height:1px}.f label.fl0{display:inline-flex;align-items:center;margin:0;font-weight:400;font-size:16px}#mf:focus-visible+label{outline:3px solid var(--gold)}
+#lopen{display:inline-flex;align-items:center;min-height:44px;background:var(--gold);color:#0c1a48;font-weight:700;border-radius:12px;padding:8px 16px;margin-bottom:8px}.yt{width:100%;max-width:356px;aspect-ratio:16/9;min-height:200px;border:0;border-radius:12px}
+.sg+.sg{margin-top:18px}.sg>p{margin-bottom:2px}
+</style>
+<section id="t-music" aria-label="音源" hidden>
+<div id="cat" class="wide" role="group" aria-label="音の種類"></div>
+<div class="card wide" id="cin"><h2><svg class="i"><use href="#note"/></svg><span id="cn"></span></h2><p class="soft" id="cs"></p><div id="snd"></div></div>
+<div class="card wide" id="cme"><h2><svg class="i"><use href="#play"/></svg>自分の音源</h2><div class="f"><div><div class="ls" id="mine"></div><p id="merr" role="alert" hidden></p>
+<div class="chips"><input type="file" id="mf" accept="audio/*,.mp3,.m4a,.wav,.ogg" multiple><label class="fl0" for="mf">音声ファイルを追加</label></div>
+<details id="ld"><summary>YouTubeなどのリンクを登録</summary><div><label for="ln">名前</label><input type="text" id="ln" maxlength="30" autocomplete="off" placeholder="例:作業用BGM"></div><div><label for="lu">リンク</label><input type="url" id="lu" autocomplete="off" placeholder="https://www.youtube.com/watch?v=..."></div><button id="ladd">リンクを登録する</button></details></div>
+<div id="lnk" hidden><a id="lopen" target="_blank" rel="noopener noreferrer"></a><p class="soft" id="lnote"></p></div><div id="ytp"></div>
+<button id="try">音を試す</button></div></div>
+<div class="card wide"><h2><svg class="i"><use href="#vhi"/></svg>音量</h2><div class="vol" style="margin:0"><svg class="i"><use href="#vlo"/></svg><input type="range" id="vol" min="0" max="100" aria-label="音量"><svg class="i"><use href="#vhi"/></svg></div></div>
+</section>
+<style>
+.big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}.big3 .n{font-size:clamp(24px,7vw,36px);line-height:1.2;color:var(--gold)}
+#lg>div{padding-block:14px;border-bottom:1px solid var(--line);display:grid;gap:8px}#lg>div:last-child{border:0}#lg .h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}#lg i{display:block;height:8px;border-radius:4px;background:var(--gold);min-width:4px}
+.nt ul{margin:0;padding-left:1.2em;display:grid;gap:8px}
+</style>
+<section id="t-log" aria-label="記録" hidden><div class="card wide"><h2><svg class="i"><use href="#log"/></svg>眠りの記録</h2><div class="big3" id="ls3"></div><div id="lg"></div><button id="lundo" hidden>削除を取り消す</button></div></section>
+<section id="t-set" aria-label="設定" hidden>
+<div class="card"><h2><svg class="i"><use href="#gear"/></svg>起こし方</h2><div class="f"><div><div class="seg" id="out"></div><p class="soft" id="outn" style="margin-top:8px"></p></div>
+<div><label for="avol">アラームの大きさ</label><input type="range" id="avol" min="10" max="100"></div><div><span class="lab">到着の何分前に起きる?</span><div class="seg" id="prep"></div></div>
+<div><span class="lab">眠ってから音を止めるまで</span><div class="seg" id="fade"></div></div><div class="chips"><button id="test">アラームを試す</button><button id="hb2">使い方を見る</button></div></div></div>
+<div class="card"><h2><svg class="i"><use href="#note"/></svg>操作音とアプリのBGM</h2><div class="f">
+<label class="ck">ボタンの操作音<input type="checkbox" role="switch" id="sfx"></label><div><label for="sfxv">操作音の大きさ</label><input type="range" id="sfxv" min="0" max="100"></div>
+<label class="ck">アプリのBGM<input type="checkbox" role="switch" id="amb"></label><div><label for="ambv">BGMの大きさ</label><input type="range" id="ambv" min="0" max="100"></div>
+<label class="ck">乗り物・宿の音を重ねる<input type="checkbox" role="switch" id="bgs"></label><div><label for="bgsv">乗り物・宿の音の大きさ</label><input type="range" id="bgsv" min="0" max="100"><p class="soft" id="bgn"></p></div>
+<label class="ck">イヤホンなしでも鳴らす<input type="checkbox" role="switch" id="spk"></label><p class="soft">オフの間は、イヤホンを確かめるまで操作音もBGMも鳴りません。オンにすると本体からも鳴るので、乗り物の中ではオフにしてください。眠るときの音とアラームは、オンでもイヤホンだけです。</p></div></div>
+<div class="card nt"><h2><svg class="i"><use href="#moon"/></svg>音を漏らさず、確実に起きるために</h2><p>眠っている間は、この画面を開いたままにしてください。画面をロックしたり別のアプリに移ると、アラームが止まることがあります。</p><details><summary>毎回、イヤホンを確かめる理由</summary><p>眠る前に毎回、小さな音でイヤホンの接続を確かめます。耳だけで聞こえたと答えるまで、環境音もアラームも鳴りません。</p></details><details><summary>途中で外れても音を漏らさないコツ</summary><p>イヤホンを外した状態で本体の音量を0にしてから、つなぎ直して音量を合わせてください。イヤホンと本体で音量を別々に覚える機種なら、途中で外れても音が漏れません。</p></details><details><summary>標準の時計アプリを予備に使うとき</summary><p>スマホ標準の時計アプリは、イヤホンをつないでいても本体から鳴ることがあります。予備に使うなら、音をなしにして振動だけに。</p></details><details><summary>到着時刻は目安です</summary><p>登録した乗車時間どおりに着く前提で計算します。切符に到着時刻があれば、そちらを入力してください。地図をGPSに合わせていれば、近づいたときに早めに起こします。ただし、GPSが届かないこともあるので、時刻は必ず確かめてください。</p></details></div>
+<div class="card nt wide"><h2><svg class="i"><use href="#home"/></svg>スマホに入れて使う</h2><div class="f"><p id="ins"></p><button id="add" hidden style="justify-self:start">ホーム画面に追加する</button><div id="off6" hidden><button id="save6">内蔵の音源をこの端末に保存する</button><p class="soft" id="s6" style="margin-top:8px">眠るための音27種類とアプリのBGM・環境音で、約60MBです。保存すると、トンネルや機内など通信できない場所でも流せます。</p></div></div></div>
+</section></main>
+<style>
+#bar{position:fixed;inset:auto 0 0;z-index:5;pointer-events:none}#bar>*{pointer-events:auto}#start{display:flex;gap:12px;align-items:center;justify-content:center;margin:0 auto 14px;min-height:62px;border-radius:31px;font-size:20px;box-shadow:0 0 22px #f8d89055}#start svg{color:#0c1a48}
+nav{display:grid;grid-template-columns:repeat(4,1fr);background:linear-gradient(#0c1a4c,#061138);border-top:1px solid var(--line);border-radius:26px 26px 0 0;padding:4px max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}nav button{border:0;background:none;display:grid;justify-items:center;gap:2px;font-size:13px;color:var(--soft);padding:6px 0;line-height:1.3}nav svg.i{width:28px;height:28px}nav button[aria-current=page]{color:var(--gold);font-weight:700}
+.ov{position:fixed;inset:0;z-index:9;display:grid;place-content:safe center;justify-items:center;text-align:center;gap:14px;padding:20px;overflow:auto;grid-template-columns:minmax(0,560px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 650' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='1' x2='0' y2='1'%3E%3Cstop stop-color='%236275bd' stop-opacity='.75'/%3E%3Cstop offset='1' stop-color='%231b2d70' stop-opacity='.25'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23a)' d='M240 0V100C110 130 120 270 0 310V280C100 240 60 60 240 15Z'/%3E%3Cpath fill='url(%23a)' d='M0 500C70 410 150 430 240 432V490C150 520 170 640 0 650Z'/%3E%3Cpath fill='none' stroke='%23f8d890' stroke-width='1.2' vector-effect='non-scaling-stroke' d='M240 15C60 60 100 240 0 310M240 440C110 480 130 610 0 648'/%3E%3C/svg%3E") center/100% 100% no-repeat,linear-gradient(#020b2b,#0b1a4e)}
+#sleep{background:#01040f;color:#8c97b8}#sleep button{border-color:#28314e;background:none;color:#8c97b8}
+#sd{position:relative;width:min(78vw,300px);aspect-ratio:1;display:grid;place-content:center;justify-items:center;gap:4px}#sd>svg{position:absolute;inset:0}#sd .m{position:static;width:34px;height:34px;color:#a08a58}#clk{font-size:clamp(56px,18vw,78px);line-height:1;color:#b59b62}#br{font-size:15px;height:24px}
+#ring{background:#ffeab8;color:#0c1a48}#ring button{border-color:#0c1a48}.ov h2{font:500 clamp(24px,6.300vw,44px)/1.35 var(--serif);overflow-wrap:anywhere}#rclk{font-size:clamp(64px,18vw,120px);line-height:1}
+#ring.dim{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 650' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='1' x2='0' y2='1'%3E%3Cstop stop-color='%236275bd' stop-opacity='.75'/%3E%3Cstop offset='1' stop-color='%231b2d70' stop-opacity='.25'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23a)' d='M240 0V100C110 130 120 270 0 310V280C100 240 60 60 240 15Z'/%3E%3Cpath fill='url(%23a)' d='M0 500C70 410 150 430 240 432V490C150 520 170 640 0 650Z'/%3E%3Cpath fill='none' stroke='%23f8d890' stroke-width='1.2' vector-effect='non-scaling-stroke' d='M240 15C60 60 100 240 0 310M240 440C110 480 130 610 0 648'/%3E%3C/svg%3E") center/100% 100% no-repeat,linear-gradient(#020b2b,#0b1a4e);color:var(--ink)}#ring.dim button{border-color:var(--line)}#ring.fl{animation:fl 1.200s steps(1) infinite}@keyframes fl{50%{background:#fff}}
+.go{font-size:20px;min-height:66px;width:100%;max-width:360px;border-radius:33px}#items{width:100%;max-width:360px;text-align:left}#off label{display:flex;gap:12px;align-items:center;min-height:46px;border-bottom:1px solid var(--line)}
+#help{width:min(680px,100%);max-width:100%;max-height:100%;height:fit-content;margin:auto;padding:0;border:1px solid var(--line);background:#0d1b4e;color:var(--ink);border-radius:22px;overflow:auto}#help::backdrop{background:#03050cd9}#hh{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;background:#16276a;padding:12px 20px}#hh h2{font:500 24px/1.3 var(--serif)}#hb{padding:20px;display:grid;gap:22px}#hb a{color:var(--gold)}#hb h3{color:var(--gold);margin-bottom:6px}#hb ol,#hb ul{margin:0;padding-left:1.4em;display:grid;gap:6px}
+</style>
+<div id="bar"><button class="go" id="start" style="width:calc(100% - 40px);max-width:440px"><svg class="i"><use href="#play"/></svg>睡眠を開始する</button><div id="toast" role="status" hidden><span id="tot"></span><button id="tob"></button></div><div id="mini" hidden><button id="mo"><b id="mn"></b><small id="ms"></small></button><span class="wv" aria-hidden="true"><i style="height:8px;animation-delay:-0.00s"></i><i style="height:16px;animation-delay:-0.17s"></i><i style="height:22px;animation-delay:-0.34s"></i><i style="height:14px;animation-delay:-0.51s"></i><i style="height:20px;animation-delay:-0.68s"></i><i style="height:10px;animation-delay:-0.85s"></i></span><button id="mp"><svg class="i"><use id="mu" href="#play"/></svg></button></div><nav id="nav"></nav></div>
+<dialog id="rd" class="sheet" aria-labelledby="rft"><form id="rf" hidden><div class="sh"><i></i><h3 id="rft" tabindex="-1" autofocus>路線を登録</h3><button type="button" id="fcan">やめる</button></div>
+<div class="pair"><div><label for="fa" id="fal">乗るバス停</label><input type="text" id="fa" maxlength="24" autocomplete="off"></div><div><label for="fb" id="fbl">降りるバス停</label><input type="text" id="fb" maxlength="24" autocomplete="off"></div></div>
+<div><span class="lab">乗車時間</span><div class="hm"><input type="number" id="fh" min="0" max="23" inputmode="numeric" aria-label="時間"><span>時間</span><input type="number" id="fm" min="0" max="59" inputmode="numeric" aria-label="分"><span>分</span></div></div>
+<details id="gs"><summary>乗車時間がわからないとき</summary><div class="pair"><div><label for="ra">乗る都市</label><select id="ra"></select></div><div><label for="rb">降りる都市</label><select id="rb"></select></div></div><button type="button" id="guess">時間の目安を入れる</button><p class="soft" id="gn"></p></details>
+<div><span class="lab">よく乗る出発時刻(任意)</span><div id="fd"></div><button type="button" id="fdadd">時刻を追加</button></div>
+<p id="ferr" role="alert" hidden></p>
+<button class="ok" id="fsave">保存する</button></form></dialog>
+<dialog class="sheet" id="help" aria-labelledby="ht"><div id="hh" class="sh"><i></i><h2 id="ht">使い方</h2><button id="hx">閉じる</button></div><div id="hb">
+<details name="hp" open><summary>はじめに一度だけ</summary><ol><li>「おやすみ」画面で、電車・新幹線、飛行機、高速バス・夜行バス、船、ホテル・宿から選びます。ホテル・宿なら、起きる時刻を入れるだけです。</li><li>窓の外は、時刻に合わせて朝焼け、昼、夕焼け、夜に変わります。好きな時間帯に固定するときは、同じカードの「窓の外」で選びます。</li><li>「路線を登録する」を押し、乗る場所、降りる場所、乗車時間を入れて保存します。</li><li>バスで乗車時間がわからなければ、登録画面の「乗車時間がわからないとき」で都市を選ぶと目安が入ります。</li><li>よく乗る出発時刻も入れておくと、次の便が自動で選ばれます。</li></ol></details>
+<details name="hp"><summary>乗ったら</summary><ol><li>乗る路線を選びます。出発時刻が違うときは直すか、「今、出発した」を押します。</li><li>円形タイマーで、起きる時刻を確かめます。円の丸をなぞると5分きざみで変えられ、下の「おまかせ」や「30分」などでも選べます。</li><li>イヤホンをつけ、「環境音・BGM」から音を選びます。押すと流れ、もう一度押すと止まります。</li><li>「睡眠を開始する」を押し、確認音が両耳から聞こえたら、カーテンが閉まります。起きると開きます。画面は開いたままにしてください。</li></ol></details>
+<details name="hp"><summary>眠っている間</summary><ul><li>到着が遅れたら「遅れ +10分」を押すと、降りるためのアラームが10分後ろにずれます。</li><li>音だけ消すときは「音を止める」、やめるときは「終了」を2回押します。</li></ul></details>
+<details name="hp"><summary>起きるとき</summary><ul><li>アラームの約20秒前から音を小さくし、止めてから鳴らします。アプリ内で再生しているYouTubeも同じです。</li><li>「起きた」を押すと、忘れ物の確認が出ます。「降りる準備ができた」を押さなければ、到着3分前にもう一度鳴ります。</li></ul></details>
+<details name="hp"><summary>音を選ぶ</summary><ul><li><b>くり返し:</b>どの音も、選んだ1つだけを切れ目なくくり返します。乗る前に一度選んで試しておくと、車内ですぐ始まります。</li><li><b>深く眠る音:</b>急に鳴る音がなく、変化がゆるやかです。乗り物がうるさいときは「深い静けさ」、寝つくまで落ち着きたいときは「呼吸の波」が合います。</li><li><b>音量:</b>乗り物が動いている状態で、小さく聞こえる程度に合わせます。</li><li><b>自分の曲:</b>「音源」画面の「自分の音源」で「音声ファイルを追加」を押し、MP3などを選びます。くり返し流れます。</li><li><b>YouTube:</b>同じ「自分の音源」の「YouTubeなどのリンクを登録」に、動画のリンクを貼ります。</li><li id="hyt"></li></ul></details>
+<details name="hp"><summary>操作音とアプリのBGM</summary><ul><li>右上の音符を押すと、BGMとボタンの操作音が流れます。もう一度押すとBGMが止まります。昼と夜で曲の雰囲気が変わります。</li><li>選んだ移動・宿泊環境の音も重なります。電車は走行音と話し声と警笛、飛行機は飛行音、バスは走行音、船は走行音と話し声と汽笛で、夜以外はウミネコも鳴きます。宿は川と風と鈴虫で、昼は鈴虫がニイニイゼミに変わります。いらないときは「設定」の「乗り物・宿の音を重ねる」をオフにします。</li><li>最初にイヤホンを確かめます。周りに人がいなければ、本体から流すこともできます。</li><li>音源を試している間と、眠っている間は、BGMは自動で止まります。大きさは「設定」で変えられます。</li></ul></details>
+<details name="hp"><summary>走っている道の地図</summary><ul><li>路線を選ぶと、バスは道路、電車は線路、船は航路、飛行機は空港どうしを結ぶ最短の線の上を動きます。</li><li>仙台と長町のように行き方がいくつかある区間では、地図の上で「JR東北線」「地下鉄南北線」のように選べます。選んだ路線は、登録した路線ごとに覚えます。乗車時間は変わらないので、違うときは「編集」で直してください。</li><li>路線名は国の鉄道データの名前です。同じ線路を走る列車(京浜東北線と東海道線など)は1つにまとまります。</li><li>位置は、出発と到着の時刻から計算した目安です。渋滞や遅れは反映されません。「GPSの位置に合わせる」を押すと、実際の位置で動きます。</li><li>「走る様子を再生」で、出発から到着までを早送りで見られます。</li><li>地図は右上のボタンで大きく開けます。2本の指で広げると拡大、大きな画面では1本の指で動かせます。</li><li>道すじは、早く着ける道を計算したものです。実際に通る道、経由地、空路とは違うことがあります。</li><li>眠る画面でも地図が動きます。暗めに出し、触ると12秒だけ明るくなります。右上のボタンで大きく、「地図を隠す」で時計だけになります。画面をつけたままにするので、充電しながら使うと安心です。</li><li>GPSの位置は、この端末の中だけで使います。トンネル、地下、飛行機や船では届かないことがあり、電池も多く使います。</li></ul></details>
+<details name="hp"><summary>地図のデータの提供</summary><ul><li>線路、駅、陸地: 「国土数値情報(鉄道データ、行政区域データ)」(国土交通省)を加工して作成(<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener">CC BY 4.0</a>)</li><li>道路、IC、航路: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>。加工済みのデータ map-osm.json は<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>で利用できます。元にしたデータ: road-quiz-data(kazuakitk)、japan-ferry-map(kametaro7)</li><li>世界の陸地: Natural Earth、空港の位置: OurAirports</li></ul></details>
+<details name="hp"><summary>記録をつける</summary><ul><li>眠り終えると「記録」に時間が残ります。よく眠れたかを付けておくと、あとで見返せます。</li></ul></details>
+<details name="hp"><summary>音の提供</summary><ul>
+<li>自然とリズムの一部は、次の録音を編集して使っています。雨: <a href="https://freesound.org/people/alex36917/sounds/524605/" target="_blank" rel="noopener">alex36917</a>(CC BY)、嵐: <a href="https://freesound.org/people/digifishmusic/sounds/41739/" target="_blank" rel="noopener">digifishmusic</a>(CC BY)、波: <a href="https://freesound.org/people/Luftrum/sounds/48412/" target="_blank" rel="noopener">Luftrum</a>(CC BY)、電車: <a href="https://freesound.org/people/SDLx/sounds/259988/" target="_blank" rel="noopener">SDLx</a>(CC BY 3.0)、風: felix.blume、小川: gluckose、鳥: kvgarlic、舟: Falcet(以上CC0)、虫: Lisa Redfern、焚き火: ezwa(以上パブリックドメイン)。<a href="https://github.com/rafaelmardojai/blanket" target="_blank" rel="noopener">Blanket</a>での編集版(編集: Porrumentzioほか)をもとにしました。</li>
+<li>話し声は <a href="https://soundbible.com/1664-Restaurant-Ambiance.html" target="_blank" rel="noopener">stephan</a>(パブリックドメイン)の録音を、言葉が目立たないように加工しています。乗り物・宿の環境音にも、上の電車、船、波、川、風の録音を使っています。</li>
+<li>楽器の音色は <a href="https://github.com/gleitz/midi-js-soundfonts" target="_blank" rel="noopener">FluidR3 GM</a>(<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>)です。</li></ul></details>
+<details name="hp"><summary>困ったとき</summary><ul><li><b>音が出ない:</b>設定の「起こし方」が「イヤホンだけ」か、本体の音量が上がっているかを確かめます。</li><li><b>本体から音が出た:</b>確認画面で「本体から鳴った・聞こえない」を押し、案内に沿ってつなぎ直します。</li><li><b>画面が消える:</b>スマホの設定で自動ロックをオフにします。起きたら元に戻してください。</li><li><b>登録が消えた:</b>登録は使ったブラウザの中だけに保存されます。別の端末や別のブラウザには引き継がれません。</li></ul></details>
+</div></dialog>
+<style>
+#cur{position:fixed;inset:0;z-index:12;overflow:hidden;visibility:hidden;pointer-events:none;--pl:repeating-linear-gradient(90deg,#050d30 0 5px,#16276a 17px,#2b418f 25px,#1b2e76 31px,#081240 43px,#050d30 48px)}
+#cur i{position:absolute;inset-block:0;width:51%;background:linear-gradient(#0000 82%,#01040f99),linear-gradient(#01040f88,#0000 9%),var(--pl);transition:transform 1.600s cubic-bezier(.5,.05,.25,1);box-shadow:0 0 34px #000a}
+#cur i::after{content:"";position:absolute;inset-block:0;width:5px;background:linear-gradient(#f8d890,#e3b765 60%,#8d6d34)}
+#cur .l{left:0;transform:translateX(-104%)}#cur .l::after{right:0}#cur .r{right:0;transform:translateX(104%)}#cur .r::after{left:0}
+#cur.on{visibility:visible}#cur.on.shut{pointer-events:auto}#cur.shut i{transform:none}#cur.now i{transition:none}#cur.dim{opacity:0;transition:opacity 1.100s ease-in}
+#sleep{background:linear-gradient(#01040ff0,#01040fe0),repeating-linear-gradient(90deg,#050d30 0 5px,#16276a 17px,#2b418f 25px,#1b2e76 31px,#081240 43px,#050d30 48px)!important}
+</style><div id="cur" aria-hidden="true"><i class="l"></i><i class="r"></i></div>
+<div class="ov" id="sleep" hidden role="dialog" aria-label="眠っている間の画面"><div id="sd"><svg viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="142" fill="none" stroke="#28314e" stroke-width="4"/><circle id="sarc" cx="150" cy="150" r="142" fill="none" stroke="#a08a58" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 150 150)"/></svg><svg class="i m"><use href="#moon"/></svg><div class="n" id="clk"></div><div id="br"><span id="brt"></span></div></div><p id="next"></p><p id="where" hidden></p><div id="smap" hidden role="group" aria-label="眠っている間の地図"><div id="smt"><b id="smc"></b><span id="smw"></span></div><div class="mz"><button id="sbig" aria-label="地図を大きく開く"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button><button id="splus" aria-label="拡大"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button id="sminus" aria-label="縮小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div><div class="mb"><button id="sfol">乗り物を追う</button><button id="sall">全体を見る</button></div><p class="mcr">国土数値情報(国土交通省)を加工 / © OpenStreetMap contributors</p></div><div id="yts" style="width:100%"></div><p id="lock" style="font-size:14px"></p><div id="warn" hidden><p>イヤホンの接続が変わったので、音を止めました。このままだと振動と光だけで起こします。</p><button id="recon">イヤホンを確かめる</button></div>
+<div class="chips" style="justify-content:center"><button id="smb" hidden>地図</button><button id="late">遅れ +10分</button><button id="mute">音を止める</button><button id="end">終了</button></div></div>
+<div class="ov" id="ring" hidden role="alertdialog" aria-labelledby="rt"><h2 id="rt"></h2><div class="n" id="rclk"></div><p id="rs"></p><button class="go" id="up">起きた</button><button id="snz">あと3分だけ</button></div>
+<div class="ov" id="ear" hidden role="dialog" aria-labelledby="et"><h2 id="et">イヤホンだけで聞こえますか?</h2><p id="ep"></p><button class="go" id="eok">両耳から聞こえた</button><div class="chips" style="justify-content:center"><button id="eag">もう一度鳴らす</button><button id="eng">本体から鳴った・聞こえない</button><button id="evb">振動と光だけにする</button><button id="espk" hidden>周りに人がいないので、本体から流す</button><button id="ecl">戻る</button></div></div>
+<div class="ov" id="off" hidden role="dialog" aria-label="降りる準備"><h2 id="ot"></h2><p id="os"></p><div id="items"></div><button class="go" id="ready">降りる準備ができた</button><p style="font-size:14px">押さなければ、到着3分前にもう一度鳴ります。</p></div>
+<div class="ov" id="resume" hidden role="dialog" aria-label="再開"><h2>眠りの途中でした</h2><p>画面が読み込み直されました。タップするとアラームが再び有効になります。</p><button id="res" class="go">続ける</button><button id="quit">終了する</button></div>
+
+
+<style>
+/* アプリらしい手触り */
+html{overscroll-behavior:none;scrollbar-width:none;-webkit-text-size-adjust:100%}::-webkit-scrollbar{display:none}
+body{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}input,#hb,#wt,.nt p{-webkit-user-select:text;user-select:text}
+button svg,summary svg{pointer-events:none}button,.fl0{transition:transform .12s,background-color .18s,color .18s}button:active:not(:disabled),.fl0:active{transform:scale(.96)}
+header{position:fixed;inset:0 0 auto;z-index:4;transition:background-color .2s}header>div{min-width:0}h1{transition:font-size .2s;white-space:nowrap}header p{transition:opacity .15s}
+body:not([data-t=home]) header p,body:not([data-t=home]) h1 svg{display:none}#bgmb{position:relative}#bgmb[aria-pressed=false]::after{content:"";position:absolute;width:28px;height:2px;border-radius:1px;background:currentColor;box-shadow:0 2px 0 #14235a;transform:rotate(45deg)}#bgmb[aria-pressed=true]{border-color:var(--gold)}body:not([data-t=home]) h1{font-size:26px}
+.sc header{background:#071440f5;border-bottom:1px solid #7488cc33;padding-bottom:6px}.sc h1,body.sc:not([data-t=home]) h1{font-size:20px}.sc h1 svg{width:18px;margin-top:-4px}.sc header p{display:none}.sc header button{width:44px;height:44px}
+main{padding-top:calc(max(10px,env(safe-area-inset-top)) + 90px)}main>section:not([hidden]){animation:tabin .24s ease-out}@keyframes tabin{from{opacity:0;transform:translateY(8px)}}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;background:var(--in);border:1px solid var(--line);border-radius:14px;padding:3px}.seg button,#skc button{border:0;background:none;border-radius:11px;padding:4px 1px;font-size:14px;line-height:1.25;min-height:44px;color:#d5dcf5}.seg button[aria-pressed=true]{background:linear-gradient(#fbe6b4,#eec98a);color:#0c1a48;box-shadow:none}
+#skc{display:grid;grid-template-columns:none;gap:2px}#mode{max-width:none;gap:2px}#why{margin:12px 0 4px}
+#dial{width:min(100%,280px);margin-bottom:20px}#knob{touch-action:none;cursor:grab}
+summary{list-style:none;text-decoration:none;justify-content:space-between;gap:12px;color:var(--ink);min-height:48px}summary::-webkit-details-marker{display:none}summary::after{content:"";width:9px;height:9px;flex:none;margin-right:4px;border:solid var(--gold);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}details[open]>summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+.card details{border-top:1px solid var(--line)}.card details>:last-child:not(summary){margin-bottom:12px}#plan li:last-child{border:0}
+#radd,#all,#hb2,#test,#addb,#guess,#fdadd,#fsave{width:100%}#radd{display:flex;align-items:center;justify-content:center;gap:8px;border-color:var(--gold);color:var(--gold)}#undo,#lundo,#try{display:none!important}#all{margin-top:6px}
+.ck{justify-content:space-between}input[role=switch]{appearance:none;-webkit-appearance:none;width:52px;height:32px;margin:0;border-radius:16px;background:#5b6aa055;border:1px solid var(--line);position:relative;transition:background-color .2s;cursor:pointer}input[role=switch]::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#f7f1e8;transition:transform .2s}input[role=switch]:checked{background:var(--gold2)}input[role=switch]:checked::after{transform:translateX(20px)}
+#prepl input,#items input{appearance:none;-webkit-appearance:none;width:26px;height:26px;margin:0;border-radius:50%;border:2px solid #8494c4;cursor:pointer}#prepl input:checked,#items input:checked{border-color:var(--gold);background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%230c1a48' stroke-width='3.500' stroke-linecap='round' stroke-linejoin='round' d='m6 12.500 4 4 8-9'/%3E%3C/svg%3E") center/20px no-repeat}#prepl label:has(:checked){color:var(--soft)}
+.sheet,#help{width:min(680px,100%);max-width:none;max-height:calc(100dvh - max(28px,env(safe-area-inset-top)));height:fit-content;margin:auto auto 0;padding:0;border:0;border-radius:24px 24px 0 0;background:#0d1b4e;color:var(--ink);overflow:auto;overscroll-behavior:contain;animation:up .3s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(100%)}}.sheet::backdrop,#help::backdrop{background:#01040fb0;animation:fi .25s}@keyframes fi{from{opacity:0}}
+.sh{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;background:#13235f;padding:20px 18px 10px;touch-action:none}.sh>i{position:absolute;left:50%;top:8px;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:#8494c4}#hh h2,.sh h3{font:500 20px/1.3 var(--serif);outline:0}
+#rf{border:0;border-radius:0;padding:0 18px max(22px,env(safe-area-inset-bottom));background:none}#rf .sh{margin:0 -18px}
+#hb{gap:0;padding:4px 18px max(24px,env(safe-area-inset-bottom))}#help{height:88dvh}#hb details{border-bottom:1px solid var(--line)}#hb summary{font:500 17px/1.4 var(--serif);min-height:54px}#hb details[open]>summary{color:var(--gold)}#hb details>:last-child{margin:0 0 18px}
+#cat{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px;position:sticky;top:calc(max(10px,env(safe-area-inset-top)) + 52px);z-index:3;overscroll-behavior-x:contain}#cat button{flex:none;background:#101f55;font-size:15px;padding:8px 16px}#cat button[aria-pressed=true]{background:#f3d597;color:#0c1a48;box-shadow:none}.sc #cat::before{content:"";position:absolute}
+#cs{margin:-10px 0 8px}.ls .s{grid-template-columns:40px minmax(0,1fr) auto;padding:8px 10px 8px 6px;min-height:60px;line-height:1.4}.pb{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#7488cc2e}.ls .s em{font-style:normal;font-size:12px;color:var(--soft);white-space:nowrap}.ls .s .pb use{pointer-events:none}.pb svg+svg{display:none!important}.playing .s[aria-pressed=true] .pb svg+svg{display:block!important}.playing .s[aria-pressed=true] .pb svg:first-child:not(:last-child){display:none}.s[aria-pressed=true] .pb{background:var(--gold)}.ls .s[aria-pressed=true] .pb svg.i{color:#0c1a48}
+.tr{width:44px;padding:0;display:grid;place-items:center;border-color:transparent;background:none;color:var(--soft)}.tr svg{width:22px}.rw{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:center}
+.emp{display:grid!important;justify-items:center;text-align:center;gap:10px!important;padding:28px 0 14px!important}.emp svg.i{width:56px;height:56px;color:var(--gold)}
+#bar::before{content:"";position:absolute;inset:-34px 0 0;z-index:-1;background:linear-gradient(#020b2b00,#020b2be0 60%)}body:not([data-t=home]) #bar::before{display:none}#start{margin-bottom:10px;min-height:58px}
+nav button:active{transform:none!important;opacity:.7}nav svg.i{width:26px;height:26px}nav button::before{content:"";grid-area:1/1;width:60px;height:32px;border-radius:16px;align-self:center;transition:background-color .2s}nav button svg.i{grid-area:1/1;align-self:center}nav button[aria-current=page]::before{background:#f8d89024}
+@keyframes lit{0%,60%{border-color:var(--gold);background:#f8d89033;box-shadow:0 0 0 3px #f8d89040}}input.lit{animation:lit 1.800s ease-out}#mini{display:grid;grid-template-columns:minmax(0,1fr) auto 48px;gap:10px;align-items:center;margin:0 auto 8px;width:calc(100% - 20px);max-width:560px;background:#1b2b6cf7;border:1px solid var(--line);border-radius:18px;padding:6px 8px;box-shadow:0 6px 20px #0008}#mo{border:0;background:none;text-align:left;padding:2px 8px;line-height:1.35}#mo b,#mo small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mo b{font-weight:500}#mo small{color:var(--soft);font-size:12px}#mp{width:44px;height:44px;border:0;border-radius:50%;padding:0;display:grid;place-items:center;background:var(--gold);color:#0c1a48}body:not(.playing) #mini .wv{visibility:hidden}#mini .wv{height:24px}
+#toast{display:flex;gap:12px;align-items:center;justify-content:space-between;position:absolute;bottom:calc(100% + 8px);left:0;right:0;margin:auto;width:calc(100% - 32px);max-width:440px;background:#f7f1e8;color:#0c1a48;border-radius:14px;padding:4px 8px 4px 16px;min-height:48px;box-shadow:0 6px 20px #0009;animation:toin .22s ease-out}#toast button{border:0;background:none;font-weight:700;color:#24398a;padding:8px}@keyframes toin{from{opacity:0;transform:translateY(12px)}}
+#skc button[aria-pressed=true]{background:linear-gradient(#fbe6b4,#eec98a);color:#0c1a48;box-shadow:none}#mode{grid-template-columns:1.35fr 1fr 1fr 1fr 1.35fr;grid-auto-flow:row}#mode:has(>[hidden]){grid-template-columns:repeat(4,1fr)}#mode button{white-space:nowrap;font-size:13.500px}
+.sc header{background:#071440}.sc #cat{background:#071440;padding-block:8px;border-bottom:1px solid #7488cc33}body:not(.playing) .ls .wv{display:none}#wt{font-size:17px}#lg .seg{grid-auto-flow:row;grid-template-columns:1.2fr .75fr 1.3fr}#lg .seg button{white-space:nowrap;font-size:13px}#ls3 .n{font-size:clamp(19px,5.600vw,30px);white-space:nowrap}
+@media(max-width:360px){#mode button,#lg .seg button{font-size:11.500px;letter-spacing:-.02em}.seg button,#skc button{font-size:12.500px}.card{padding:16px 14px}}
+</style>
+<style>
+#mapbox{height:min(64vh,520px);min-height:380px}#map{position:relative;height:100%;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#06133f}#map canvas,#smap canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}#mapbox:empty{min-height:0}
+#mdl{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#06133f}#mdl #map{border:0;border-radius:0}#mdl canvas{touch-action:none}#mdl .mz{top:max(12px,env(safe-area-inset-top))}#mdl .mb{bottom:max(34px,calc(env(safe-area-inset-bottom) + 24px))}
+#mld{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);z-index:1;padding:24px;text-align:center}#mld[hidden]{display:none}
+.mz{position:absolute;right:10px;top:10px;display:grid;gap:8px;z-index:2}.mz button{width:46px;height:46px;padding:0;border-radius:14px;display:grid;place-items:center;background:#0d1b4eeb;border:1px solid var(--line);color:var(--ink)}.mz svg{width:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mb{position:absolute;left:10px;bottom:26px;display:flex;gap:8px;z-index:2}.mb button{min-height:44px;padding:6px 14px;font-size:14px;border-radius:22px;background:#0d1b4eeb;border:1px solid var(--line);color:var(--ink)}.mb button[aria-pressed=true]{background:linear-gradient(#fbe6b4,#eec98a);color:#0c1a48;border-color:transparent}
+#mcr{position:absolute;left:0;right:0;bottom:0;margin:0;padding:3px 10px;font-size:10px;line-height:1.5;color:#c3cdf0;background:#06133fb0;z-index:2}
+#via{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}#via[hidden]{display:none}#via>span{flex-basis:100%;font-size:14px;color:var(--soft)}#via button{min-height:44px;padding:6px 14px;border-radius:14px;font-size:14px;line-height:1.35;text-align:left;border:1px solid var(--line);background:#0d1b4e80;color:var(--ink)}#via small{display:block;font-size:12px;opacity:.8}#via button[aria-pressed=true]{background:linear-gradient(#fbe6b4,#eec98a);color:#0c1a48;border-color:transparent}.mhd{display:flex;margin-bottom:-6px;justify-content:space-between;gap:12px;align-items:flex-start}.mhd b{font:500 19px/1.45 var(--serif);color:var(--gold)}#wt{margin:2px 0 0;font:500 15px/1.6 "Noto Sans JP",system-ui,sans-serif!important;min-height:3.2em}#nck[hidden]{display:none!important}#mtag{flex:none;font-size:12px;padding:4px 10px;border-radius:12px;border:1px solid var(--line);color:var(--soft);white-space:nowrap}
+.mbar{height:5px;border-radius:3px;background:#7488cc33;overflow:hidden}.mbar i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#e3b765,#ffe9ae);border-radius:3px}
+#smap{position:relative;width:100%;max-width:560px;height:max(300px,calc(100dvh - 470px));border-radius:18px;overflow:hidden;border:1px solid #28314e;background:#06133f}#smap[hidden]{display:none}
+#smap::after{content:"";position:absolute;inset:0;background:#01040f;opacity:.45;pointer-events:none;z-index:3;transition:opacity .8s}#smap.lit::after{opacity:0}
+#sleep #smap button{background:#0d1b4eeb;color:var(--ink);border-color:var(--line)}#sleep #smap .mb button[aria-pressed=true]{background:linear-gradient(#fbe6b4,#eec98a);color:#0c1a48;border-color:transparent}
+.mcr{position:absolute;left:0;right:0;bottom:0;margin:0;padding:3px 10px;font-size:10px;line-height:1.5;color:#c3cdf0;background:#06133fb0;z-index:2;text-align:left}
+#smt{display:none;position:absolute;left:14px;right:72px;top:max(12px,env(safe-area-inset-top));z-index:2;text-align:left;color:#d9e0f8;font-size:14px;line-height:1.5;text-shadow:0 0 6px #06133f,0 0 6px #06133f;pointer-events:none}#smt b{display:block;font:500 40px/1.1 var(--serif);color:#e3c98a}
+#smap.big{position:fixed;inset:0;max-width:none;height:auto;border:0;border-radius:0;z-index:5}#smap.big canvas{touch-action:none}#smap.big #smt{display:block}#smap.big .mz{top:max(12px,env(safe-area-inset-top))}#smap.big .mb{bottom:max(34px,calc(env(safe-area-inset-bottom) + 24px))}
+#sleep.mapon{gap:10px}#sleep.mapon #sd{width:150px;gap:0}#sleep.mapon #clk{font-size:42px}#sleep.mapon #sd .m{width:20px;height:20px}#sleep.mapon #br{font-size:12px;height:16px}#sleep.mapon p{margin:0}
+@media (orientation:landscape) and (max-height:500px){#smap{height:calc(100dvh - 40px)}}
+</style>
+<script src="routes.js"></script><script src="japan.js"></script><script src="scenes.js"></script><script src="map.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),M=6e4,KEY='travelsleep1',p2=n=>String(n).padStart(2,'0');
+const hm=t=>{const d=new Date(t);return d.getHours()+':'+p2(d.getMinutes())};
+const val=t=>{const d=new Date(t);return p2(d.getHours())+':'+p2(d.getMinutes())};
+const dur=m=>{m=Math.max(0,Math.round(m));const h=Math.floor(m/60);return h?h+'時間'+(m%60?m%60+'分':''):m+'分'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const next10=()=>Math.ceil(Date.now()/6e5)*6e5;
+let ringT;let S={env:'bus',sky:'auto',bed:'07:00',logs:[],gps:false,near:true,wide:false,dep:val(next10()),arr:val(next10()+67*M),stop:'',routes:[],cur:null,draft:null,links:[],ga:'仙台',gb:'山形',man:false,out:'ear',avol:50,prep:10,mode:'auto',brs:[],snd:'night',vol:40,fade:30,chk:{},run:null,sfx:true,sfxv:55,amb:false,ambv:45,bgs:true,bgsv:50,spk:false,tip:false};
+const merge=o=>{if(o&&typeof o==='object')S={...S,...o}};
+try{merge(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const C={prep:[[5,'5分'],[10,'10分'],[15,'15分'],[20,'20分'],[30,'30分'],[60,'1時間']],mode:[['auto','おまかせ'],['30','30分'],['60','1時間'],['120','2時間'],['full','到着まで']],out:[['ear','イヤホンだけ'],['vib','振動と光だけ']],fade:[[15,'15分'],[30,'30分'],[60,'60分'],[0,'起きるまで']]};
+for(const k in C){$(k).innerHTML=C[k].map(([v,t])=>`<button data-v="${v}">${t}</button>`).join('');$(k).onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;S[k]=typeof C[k][0][0]==='number'?+v:v;if(k==='out'&&v==='vib'){if(noise)stopNoise();testOff()};draw()}}
+const E={
+train:{n:'電車・新幹線',t:'乗る電車',a:'乗る駅',b:'降りる駅',d:'降りる駅',s:['train','deep','snow','pad'],p:['貴重品を身につける','座席と車両の番号を確かめておく','切符をすぐ出せる場所に入れる','首をネックピローや上着で支える','寒くないよう一枚はおる']},
+air:{n:'飛行機',t:'乗る便',a:'出発する空港',b:'到着する空港',d:'到着する空港',s:['cabin','dawn','hush','noon'],p:['機内モードにする前に、BGMを一度試す','シートベルトを毛布の上から締める','首をネックピローで支える','アイマスクで光をさえぎる','水分をとっておく']},
+bus:{n:'高速バス・夜行バス',t:'乗るバス',a:'乗るバス停',b:'降りるバス停',d:'降りるバス停',s:['deep','night','nwr','piano'],p:['シートベルトを締める','首をネックピローや上着で支える','アイマスクか上着で光をさえぎる','寒くないよう一枚はおる','靴ひもやベルトをゆるめる','貴重品を身につけ、スマホを充電する']},
+ship:{n:'船',t:'乗る船',a:'乗る港',b:'降りる港',d:'降りる港',s:['wave','boat','tide','snow'],p:['救命胴衣の場所と避難経路を確かめる','電波が届くうちに、BGMを一度試す','貴重品を身につける','寒くないよう一枚はおる','下船の案内が始まる時刻を確かめておく']},
+bed:{n:'ホテル・宿',t:'起きる時刻',a:'',b:'',d:'宿',s:['breath','fire','harp','star'],p:['部屋の鍵とドアロックを確かめる','スマホを充電しながら使う','エアコンの温度を整える','カーテンを閉める','朝の予定と持ち物を確かめる']}};
+const ic=n=>`<svg class="i"><use href="#${n}"/></svg>`,bed=()=>S.env==='bed';
+$('env').innerHTML=Object.keys(E).map(k=>`<button data-v="${k}">${ic(k)}<span>${E[k].n.replace('・','・<wbr>')}</span></button>`).join('');
+$('env').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.v===S.env)return;S.env=b.dataset.v;S.mode=bed()?'full':'auto';S.draft=null;S.chk={};S.stop='';S.brs=[];S.man=false;const c=mine();drawB();drawF();pick(c.length?c[0].id:null);drawE();drawS()};
+// 環境ごとの窓辺。絵がそろってから切り替える(scenes.js)
+// 窓の外の時間帯: 日の出と日の入りを計算し、n夜 a朝焼け d昼 e夕焼け を決める。現在地がなければ、時差から経度を見積もる
+function sunT(t=Date.now()){const D=new Date(t),r=Math.PI/180,o=-D.getTimezoneOffset(),[la,ln]=pos&&!demo?pos.p:o===540?[36,138]:[36,o/4],n=Math.round((Date.UTC(D.getFullYear(),D.getMonth(),D.getDate())-Date.UTC(D.getFullYear(),0,0))/864e5),b=2*Math.PI*(n-81)/364,eq=9.87*Math.sin(2*b)-7.53*Math.cos(b)-1.5*Math.sin(b),de=-23.44*Math.cos(2*Math.PI*(n+10)/365)*r,c=(Math.sin(-.833*r)-Math.sin(la*r)*Math.sin(de))/(Math.cos(la*r)*Math.cos(de)),h=Math.acos(Math.max(-1,Math.min(1,c)))/r*4,m=720-4*ln-eq+o;return[m-h,m+h]}
+function phase(t=Date.now()){const[u,d]=sunT(t),D=new Date(t),m=D.getHours()*60+D.getMinutes();return m<u-45||m>=d+35?'n':m<u+45?'a':m<d-50?'d':'e'}
+const SKY=[['auto','自動'],['a','朝'],['d','昼'],['e','夕'],['n','夜']],SKN={a:'朝焼け',d:'昼の空',e:'夕焼け',n:'夜景'};
+$('skc').innerHTML=SKY.map(x=>`<button data-v="${x[0]}">${x[1]}</button>`).join('');
+$('skc').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.sky=b.dataset.v;save();scene()};
+function scene(){const b=$('scene'),ph=SKN[S.sky]?S.sky:phase(),k=S.env+'-'+ph;for(const x of $('skc').children)x.setAttribute('aria-pressed',x.dataset.v===(SKN[S.sky]?S.sky:'auto'));
+  $('skn').textContent=SKN[S.sky]?`いつも${SKN[ph]}にしています。`:(([u,d])=>`いまは${SKN[ph]}。日の出 ${mh(u)}、日の入り ${mh(d)}ごろに変わります。`)(sunT());
+  if(b.dataset.k===k)return;b.dataset.k=k;const e=S.env;
+  pak(k).then(r=>{if(b.dataset.k!==k){pfree(r);return}const v=SCENES(e,ph,r),us=[...new Set([...Object.values(r),...(v.innerHTML.match(/art\/[\w-]+\.webp/g)||[])])];
+  return Promise.all(us.map(u=>new Promise((ok,ng)=>{const i=new Image();i.onload=ok;i.onerror=ng;i.src=u}))).then(()=>{if(b.dataset.k!==k){pfree(r);return}const old=[...b.children],o=pnow;pnow=r;b.dataset.e=e;b.append(v);void v.offsetWidth;v.classList.add('on');setTimeout(()=>{old.forEach(o=>o.remove());pfree(o)},1050)},x=>{pfree(r);throw x})}).catch(()=>{if(b.dataset.k!==k)return;b.dataset.k='';if(b.dataset.e!==e)b.replaceChildren()})}
+let pnow={};const pfree=r=>Object.values(r).forEach(u=>URL.revokeObjectURL(u));
+async function pak(k){if(self!==top||!location.protocol.startsWith('http'))return{};try{const q=await fetch(`scene-${k}.pak`);if(!q.ok)return{};const a=await q.arrayBuffer(),n=new DataView(a).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(a,4,n))),r={};for(const f in h)r[f]=URL.createObjectURL(new Blob([new Uint8Array(a,4+n+h[f][0],h[f][1])],{type:'image/webp'}));return r}catch(e){return{}}}
+const mh=m=>{m=Math.round(m+1440)%1440;return`${m/60|0}:${p2(m%60)}`};
+function drawE(){scene();const x=E[S.env];for(const b of $('env').children)b.setAttribute('aria-pressed',b.dataset.v===S.env);
+  $('tic').setAttribute('href','#'+(bed()?'tm':S.env));$('tt').textContent=x.t;$('trip').hidden=bed();$('bedf').hidden=!bed();$('fal').textContent=x.a;$('fbl').textContent=x.b;$('gs').hidden=S.env!=='bus';
+  $('mode').firstChild.hidden=bed();$('mode').lastChild.textContent=bed()?'朝まで':'到着まで';
+  $('prepl').innerHTML=x.p.map((t,i)=>`<label><input type="checkbox" id="pl${i}"${S.chk['pl'+i]?' checked':''}>${t}</label>`).join('')}
+$('prepl').onchange=e=>{S.chk[e.target.id]=e.target.checked;save()};
+// 画面の切り替え
+const TB=[['home','home','おやすみ'],['music','note','音源'],['log','log','記録'],['set','gear','設定']];
+$('nav').innerHTML=TB.map(t=>`<button data-t="${t[0]}">${ic(t[1])}${t[2]}</button>`).join('');
+const SC={};let tb='home';
+function go(t,y=0){SC[tb]=scrollY;tb=t;for(const b of $('nav').children){const on=b.dataset.t===t;on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');$('t-'+b.dataset.t).hidden=!on}$('start').hidden=t!=='home';$('hn').textContent=t==='home'?'Travel sleep':TB.find(x=>x[0]===t)[2];document.body.dataset.t=t;if(t==='log')drawLog();mini();scrollTo(0,y);hd()}
+const hd=()=>document.body.classList.toggle('sc',scrollY>30);addEventListener('scroll',hd,{passive:true});
+$('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;if(t===tb)scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});else go(t,SC[t]||0)};
+// 下に出る短い知らせ
+let toT;function toast(t,a,f){clearTimeout(toT);$('tot').textContent=t;const b=$('tob');b.hidden=!a;b.textContent=a||'';b.onclick=()=>{$('toast').hidden=true;f&&f()};$('toast').hidden=true;void $('toast').offsetWidth;$('toast').hidden=false;toT=setTimeout(()=>{$('toast').hidden=true},a?6000:2400)}
+// 押したときの軽い手応え(対応する機種だけ)
+const buzz=n=>{try{if(!S.run&&!ringT&&navigator.vibrate)navigator.vibrate(n)}catch(e){}};document.addEventListener('click',e=>{if(e.target.closest('button,summary,input[type=checkbox]'))buzz(7)});
+// シートは、上の部分を下へ引いても閉じる
+for(const [d,c] of [['help','hx'],['rd','fcan']]){const D=$(d),H=D.querySelector('.sh');let y0=null,dy=0;D.addEventListener('click',e=>{if(e.target===D)$(c).click()});
+  H.onpointerdown=e=>{if(e.target.closest('button'))return;y0=e.clientY;dy=0;H.setPointerCapture(e.pointerId)};H.onpointermove=e=>{if(y0==null)return;dy=Math.max(0,e.clientY-y0);D.style.transform=`translateY(${dy}px)`};H.onpointerup=H.onpointercancel=()=>{if(y0==null)return;y0=null;D.style.transform='';if(dy>90)$(c).click()}}
+// 円の丸をなぞって、眠る長さを5分きざみで決める
+{const K=$('knob'),V=K.ownerSVGElement;let f0=null;
+K.onpointerdown=e=>{f0=+$('arc').getAttribute('stroke-dasharray').split(' ')[0]/100;K.setPointerCapture(e.pointerId);e.preventDefault()};
+K.onpointermove=e=>{if(f0==null)return;const r=V.getBoundingClientRect();let f=Math.atan2(e.clientX-r.x-r.width/2,r.y+r.height/2-e.clientY)/2/Math.PI;if(f<0)f++;if(f0>.7&&f<.3)f=1;else if(f0<.3&&f>.7)f=0;f0=f;
+  const o=S.mode;S.mode='full';const p=plan();if(p.av<10){S.mode=o;return}const m=Math.max(5,Math.round(f*(bed()?480:(p.arr-p.from)/M)/5)*5);S.mode=m>=p.av-5?'full':String(m);if(S.mode!==o){draw();buzz(4);pip('tick')}};
+K.onpointerup=K.onpointercancel=()=>{f0=null}}
+$('all').onclick=()=>{cat='';go('music');drawS()};
+// 星空
+{let sd=7;const R=(a,b)=>a+(sd=(sd*16807)%2147483647)/2147483647*(b-a);let q='';for(let i=0;i<150;i++)q+=`<circle cx="${R(0,1000)|0}" cy="${R(0,640)|0}" r="${R(.6,2).toFixed(1)}" opacity="${R(.25,.95).toFixed(2)}"/>`;
+// 雲: 円を並べ、少し大きい明るい円を下に敷いて縁だけ光らせる
+const bank=(pts,n,rs,fill,rim)=>{const c=[];for(let i=0;i<n;i++){const u=i/(n-1)*(pts.length-1),k=Math.min(pts.length-2,u|0),f=u-k,x=pts[k][0]+(pts[k+1][0]-pts[k][0])*f,y=pts[k][1]+(pts[k+1][1]-pts[k][1])*f;c.push([x+R(-8,8),y+R(-8,8),R(rs*.6,rs*1.25)])}
+  const d=(e,dy)=>c.map(([x,y,r])=>`<circle cx="${x.toFixed(0)}" cy="${(y+dy).toFixed(1)}" r="${(r+e).toFixed(1)}"/>`).join('');const body=`M${pts.map(p=>p.join(' ')).join('L')}V1000H${pts[0][0]}Z`;
+  return`<g fill="${rim}">${d(1,-.6)}</g><g fill="${fill}">${d(0,1)}<path d="${body}"/></g>`};
+const G=(id,a,b,y1,y2)=>`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${y1}" y2="${y2}"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const spark=(x,y,r)=>`<path d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}"/>`;
+$('sky').innerHTML=`<svg viewBox="0 0 1000 1000" preserveAspectRatio="none"><defs>${G('s0','#010726','#3a55b0',0,900)}<radialGradient id="s1" cx=".5" cy=".82" r=".42"><stop stop-color="#f3cf95" stop-opacity=".55"/><stop offset="1" stop-color="#5f78cc" stop-opacity="0"/></radialGradient></defs><path fill="url(#s0)" d="M0 0h1000v1000H0z"/><path fill="url(#s1)" d="M0 0h1000v1000H0z"/></svg>
+<svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice"><g fill="#fff">${q}${spark(330,150,9)}${spark(660,330,11)}${spark(560,90,7)}${spark(410,420,8)}</g></svg>
+<svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMax slice"><defs>${G('c1','#5d74c4','#24398a',470,720)}${G('c2','#4a61b2','#142666',540,740)}${G('c3','#33489a','#0a1748',610,770)}${G('sea','#2c4190','#030c30',738,844)}</defs>
+<g class="shoot"><path d="M250 190 330 152" stroke="#dfe6ff" stroke-width="1.500" stroke-linecap="round" opacity=".8"/></g>
+${bank([[-30,500],[40,560],[95,625],[150,680],[200,700]],17,30,'url(#c1)','#f1d3a8')}${bank([[195,705],[245,680],[300,610],[350,545],[425,480]],17,30,'url(#c1)','#f1d3a8')}
+${bank([[-30,585],[50,640],[120,690],[195,718]],13,28,'url(#c2)','#a9b9ee')}${bank([[195,718],[270,690],[345,630],[425,575]],13,28,'url(#c2)','#a9b9ee')}
+${bank([[-30,680],[90,722],[200,736],[300,722],[425,672]],19,22,'url(#c3)','#7387cf')}
+<path fill="url(#sea)" d="M0 742h390v102H0z"/><g fill="#f8d890">${[...Array(16)].map((_,i)=>`<rect x="${(195-R(14,46)+i*.8).toFixed(0)}" y="${745+i*4}" width="${R(30,90).toFixed(0)}" height="1.400" rx=".7" opacity="${(.75-i*.04).toFixed(2)}"/>`).join('')}</g></svg>`}
+$('items').innerHTML=['スマホと充電器','財布と切符','イヤホン','上着と荷物棚のかばん'].map((t,i)=>`<label><input type="checkbox" id="it${i}">${t}</label>`).join('');
+
+// 路線
+const P={},R0={},REG={},f0=d=>30+1.6*d**.96;
+for(const g in PLACES)for(const t of PLACES[g].split('/')){const m=t.match(/^(.+) ([\d.]+) ([\d.]+)$/);P[m[1]]=[+m[2],+m[3]];REG[m[1]]=g}
+const key=(a,b)=>a<b?a+'|'+b:b+'|'+a;
+for(const l of ROUTES.split('\n')){const [a,q]=l.split(':');for(const t of q.split(' ')){const m=t.match(/^([^\d@]+)(\d+)?(?:@(.+))?$/);R0[key(a,m[1])]={m:+m[2]||0,v:m[3]}}}
+const km=(a,b)=>{const r=Math.PI/180;return 6371*Math.hypot((b[1]-a[1])*r*Math.cos((a[0]+b[0])/2*r),(b[0]-a[0])*r)};
+const isl=n=>REG[n]==='北海道'?1:n==='那覇'||n==='名護'?2:0;
+function est(){
+  const x=R0[key(S.ga,S.gb)],v=x&&x.v&&(P[x.v]||VIA[x.v]);
+  if(x&&x.m)return{t:'pub',m:x.m,lo:x.m};
+  const m=Math.round(f0(v?km(P[S.ga],v)+km(v,P[S.gb]):km(P[S.ga],P[S.gb]))/5)*5;
+  return{t:'est',m,lo:Math.min(1435,Math.max(10,Math.round(m*.8/5)*5))}}
+const mine=()=>S.routes.filter(x=>(x.env||'bus')===S.env),cur=()=>bed()?null:mine().find(x=>x.id===S.cur);
+const sn=()=>S.stop||(cur()?cur().b:E[S.env].d);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const opt=ns=>ns.map(n=>`<option>${n}</option>`).join('');
+const grp=f=>Object.keys(PLACES).map(g=>{const ns=Object.keys(P).filter(n=>REG[n]===g&&f(n));return ns.length?`<optgroup label="${g}">${opt(ns)}</optgroup>`:''}).join('');
+$('ra').innerHTML=grp(()=>true);
+function drawG(){
+  const ok=n=>n!==S.ga&&isl(n)===isl(S.ga);if(!P[S.ga])S.ga='仙台';if(!P[S.gb]||!ok(S.gb))S.gb=Object.keys(P).find(n=>ok(n)&&R0[key(S.ga,n)])||Object.keys(P).find(ok);
+  $('ra').value=S.ga;$('rb').innerHTML=grp(ok);$('rb').value=S.gb}
+$('ra').onchange=e=>{S.ga=e.target.value;$('gn').textContent='';drawG();save()};$('rb').onchange=e=>{S.gb=e.target.value;$('gn').textContent='';save()};
+$('guess').onclick=()=>{const e=est(),d=S.draft;d.h=String(Math.floor(e.lo/60));d.m=String(e.lo%60);if(!d.a)d.a=S.ga;if(!d.b)d.b=S.gb;drawF();save();
+  $('gn').textContent=e.t==='pub'?`公開情報にある目安の${dur(e.m)}を入れました。便によって変わります。`:`距離からの推測は約${dur(e.m)}です。乗り過ごさないよう、早めの${dur(e.lo)}を入れました。`};
+// 登録
+function autoArr(){const c=cur();if(c&&!S.man)S.arr=val(at(S.dep,0)+c.min*M)}
+function pick(id){S.cur=id;S.man=false;S.stop='';const c=cur();if(c&&c.deps.length){const n=val(Date.now());S.dep=c.deps.find(t=>t>=n)||c.deps[0]}autoArr();drawL();draw()}
+let gone=null;
+function drawL(){
+  $('rl').innerHTML=mine().length?mine().map(x=>`<div class="rt ${x.id===S.cur?'on':''}"><button data-s="${x.id}" aria-pressed="${x.id===S.cur}"><b>${esc(x.a)} → ${esc(x.b)}</b>${x.vl?esc(x.vl)+'、':''}${dur(x.min)}${x.deps.length?'、'+x.deps.map(t=>esc(t.replace(/^0/,''))).join('・')+' 発':''}</button>${x.id===S.cur?`<div class="chips"><button data-e="${x.id}">編集</button><button data-r="${x.id}">逆向きも登録</button><button data-x="${x.id}">削除</button></div>`:''}</div>`).join(''):S.draft?'':'<p style="margin-bottom:10px">まだ登録がありません。よく乗る路線を登録すると、次からは選ぶだけで起きる時刻が決まります。</p>';
+  $('undo').hidden=!gone;$('radd').hidden=!!S.draft}
+$('rl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,g=i=>S.routes.find(x=>x.id===i);
+  if(d.s)pick(d.s);
+  else if(d.e){const x=g(d.e);S.draft={id:x.id,a:x.a,b:x.b,h:String(Math.floor(x.min/60)),m:String(x.min%60),deps:[...x.deps]};drawL();drawF();save()}
+  else if(d.r){const x=g(d.r),y=S.routes.find(z=>(z.env||'bus')===S.env&&z.a===x.b&&z.b===x.a)||{id:uid(),env:S.env,a:x.b,b:x.a,min:x.min,deps:[],...(x.via&&S.env!=='air'?{via:x.via,vl:x.vl}:{})};if(!S.routes.includes(y))S.routes.push(y);pick(y.id)}
+  else if(d.x){const i=S.routes.findIndex(x=>x.id===d.x);gone={i,x:S.routes.splice(i,1)[0]};if(S.draft&&S.draft.id===d.x)S.draft=null;S.cur=null;drawF();drawL();draw();toast('路線を削除しました','取り消す',()=>$('undo').click())}};
+$('undo').onclick=()=>{S.routes.splice(gone.i,0,gone.x);const g=gone.x;gone=null;if((g.env||'bus')!==S.env){S.env=g.env||'bus';S.draft=null;drawF();drawE();drawS()}pick(g.id)};
+$('radd').onclick=()=>{S.draft={a:'',b:'',h:'',m:'',deps:[]};$('gn').textContent='';drawL();drawF();save()};
+const FF={fa:'a',fb:'b',fh:'h',fm:'m'};
+function drawF(){const d=S.draft;$('rf').hidden=!d;if(d&&!S.run){if(!$('rd').open)$('rd').showModal()}else if($('rd').open)$('rd').close();$('ferr').hidden=true;if(!d)return;$('rft').textContent=d.id?'路線を編集':'路線を登録';for(const k in FF)$(k).value=d[FF[k]];
+  $('fd').innerHTML=d.deps.map((t,i)=>`<div class="br" style="grid-template-columns:minmax(0,1fr) auto"><input type="time" id="fd${i}" data-i="${i}" value="${esc(t)}" aria-label="発車時刻"><button type="button" data-x="${i}">削除</button></div>`).join('')}
+for(const k in FF)$(k).oninput=e=>{S.draft[FF[k]]=e.target.value;save()};
+$('fd').oninput=e=>{S.draft.deps[e.target.dataset.i]=e.target.value;save()};
+$('fd').onclick=e=>{const i=e.target.dataset.x;if(i){S.draft.deps.splice(i,1);drawF();save()}};
+$('fdadd').onclick=()=>{S.draft.deps.push(S.dep);drawF();save()};
+$('rd').oncancel=e=>{e.preventDefault();$('fcan').click()};
+$('fcan').onclick=()=>{S.draft=null;drawF();drawL();save()};
+$('rf').onsubmit=e=>{e.preventDefault();const d=S.draft,min=(+d.h||0)*60+(+d.m||0),a=d.a.trim(),b=d.b.trim();
+  const er=!a||!b?`${E[S.env].a}と${E[S.env].b}を入れてください。`:min<1||min>1439?'乗車時間は1分から23時間59分の間で入れてください。':'';
+  if(er){$('ferr').textContent=er;$('ferr').hidden=false;pip('err');return}
+  const old=S.routes.find(x=>x.id===d.id),n={id:d.id||uid(),env:S.env,...(old&&old.pos&&old.b===b?{pos:old.pos}:{}),...(old&&old.via&&old.a===a&&old.b===b?{via:old.via,vl:old.vl}:{}),a,b,min,deps:[...new Set(d.deps.filter(Boolean))].sort()},i=S.routes.findIndex(x=>x.id===n.id);
+  if(i<0)S.routes.push(n);else S.routes[i]=n;S.draft=null;gone=null;drawF();pick(n.id);toast('路線を保存しました');pip('ok')};
+$('deps').onclick=e=>{const t=e.target.dataset.t;if(t){S.dep=t;S.man=false;autoArr();draw()}};
+$('now').onclick=()=>{const m=ride(),o=[S.dep,S.arr];S.dep=val(Date.now());S.arr=val(at(S.dep,0)+m*M);draw();save();for(const k of['dep','arr']){const e=$(k);e.classList.remove('lit');void e.offsetWidth;e.classList.add('lit')}
+  toast(`${S.dep}発、${S.arr}着にしました`,'取り消す',()=>{[S.dep,S.arr]=o;draw();save()})};
+const ride=()=>{let m=(at(S.arr,0)-at(S.dep,0))/M;return m<=0?m+1440:m};
+$('learn').onclick=()=>{cur().min=ride();S.man=false;drawL();draw()};
+function viewR(){const c=cur();$('deps').hidden=!c||c.deps.length<2;$('deps').innerHTML=c?c.deps.map(t=>`<button data-t="${esc(t)}" aria-pressed="${t===S.dep}">${esc(t.replace(/^0/,''))}発</button>`).join(''):'';
+  $('learn').hidden=!(c&&S.man&&ride()!==c.min);if(c)$('learn').textContent=`乗車時間を${dur(ride())}に更新`}
+const at=(s,d)=>{const x=new Date();x.setDate(x.getDate()+d);const [h,m]=s.split(':');x.setHours(+h,+m,0,0);return +x};
+const T=()=>+S.mode||0;
+function plan(now=Date.now()){
+  if(bed()){let arr=at(S.bed,0);if(arr<=now+5*M)arr+=864e5;const st=now+10*M,wake=T()?st+T()*M:arr;return{dep:now,arr:wake,from:now,st,end:wake,av:(wake-st)/M,nap:false,wake,brs:[]}}
+  let dep,arr;
+  for(const d of [-1,0,1]){dep=at(S.dep,d);arr=at(S.arr,d+(S.arr<=S.dep?1:0));if(arr>now)break}
+  const from=Math.max(now,dep),st=from+10*M,end=arr-S.prep*M,av=(end-st)/M;
+  const nap=T()?av>T()+5:S.mode==='auto'&&av>25&&av<90,wake=nap?st+(T()||20)*M:end;
+  const brs=S.brs.filter(b=>b.t).map(b=>{let t=at(b.t,0);while(t<dep)t+=864e5;while(t-864e5>=dep)t-=864e5;return{t,w:b.w}}).filter(b=>b.t>from&&b.t<arr).sort((a,b)=>a.t-b.t);
+  return{dep,arr,from,st,end,av,nap,wake,brs}
+}
+function draw(){
+  for(const k in C)for(const b of $(k).children)b.setAttribute('aria-pressed',String(S[k])===b.dataset.v);
+  for(const k of ['dep','arr','stop','bed'])if($(k).value!==S[k])$(k).value=S[k];
+  sv();$('outn').textContent=S.out==='ear'?'環境音もアラームも、接続を確かめてからイヤホンだけに流します。':navigator.vibrate?'音は一切出しません。スマホを手に持つか、体に触れる場所に入れてください。':'音は一切出しません。このブラウザは振動に対応していないため、画面の光だけになります。眠りが深いと起きられないことがあります。';
+  view();save()
+}
+function view(){
+  viewR();drawG2();
+  const p=plan(),ok=p.av>=5;
+  const zz=ok?Math.round((p.wake-p.st)/6e4):0;
+  $('dur').textContent=`${p2(Math.floor(zz/60))}:${p2(zz%60)}:00`;$('wk').textContent=ok?`${hm(p.wake)}に起きる`:'眠る時間がとれません';
+  $('arc').setAttribute('stroke-dasharray',`${ok?Math.max(2,Math.min(100,(p.wake-p.st)/(bed()?48e4*60:p.arr-p.from)*100)).toFixed(1):0} 100`);
+  $('knob').setAttribute('transform',`rotate(${(+$('arc').getAttribute('stroke-dasharray').split(' ')[0]*3.6).toFixed(1)} 165 165)`);
+  $('why').textContent=!ok?'到着までの時間が短すぎます。時刻を確かめるか、目を閉じて休むだけにしましょう。':p.nap?`そのあと、${sn()}に着く${S.prep}分前の${hm(p.end)}にもう一度知らせます。`:bed()?'横になって落ち着くまでの10分を足しています。':`${sn()}に着く${S.prep}分前まで眠ります。席に落ち着くまでの10分は除いています。`;
+  $('start').disabled=p.arr-Date.now()<4*M;
+  const r=[];
+  if(ok){r.push([p.from,bed()?'横になって落ち着く':'席に落ち着く',10]);r.push([p.st,'眠る',(p.wake-p.st)/M,1]);if(p.nap)r.push([p.wake,'仮眠から起きて、のんびり過ごす',(p.end-p.wake)/M]);if(!bed())r.push([p.end,'起きて降りる準備',S.prep])}
+  else r.push([p.from,'目を閉じて休む',(p.arr-p.from)/M]);
+  p.brs.forEach(b=>r.push([b.t,b.w?'休憩で起こす(足を伸ばして水分を)':'休憩は寝たまま過ごす',null]));
+  r.push([p.arr,bed()?'起きる':sn()+'に到着',null]);r.sort((a,b)=>a[0]-b[0]);
+  const mx=Math.max(...r.map(x=>x[2]||0));
+  $('plan').innerHTML=r.map(x=>`<li class="${x[3]?'z':''}"><span class="n">${hm(x[0])}</span><div>${esc(x[1])}${x[2]!=null?` <span class="soft">${dur(x[2])}</span><i style="width:${x[2]/mx*100}%"></i>`:''}</div></li>`).join('')
+}
+function drawB(){
+  $('brs').innerHTML=S.brs.map((b,i)=>`<div class="br"><input type="time" id="b${i}" data-i="${i}" value="${esc(b.t)}" aria-label="休憩の時刻"><button data-w="${i}" aria-pressed="${!!b.w}">起こす</button><button data-x="${i}">削除</button></div>`).join('')
+}
+$('brs').oninput=e=>{S.brs[e.target.dataset.i].t=e.target.value;draw()};
+$('brs').onclick=e=>{const d=e.target.dataset;if(d.w)S.brs[d.w].w=!S.brs[d.w].w;else if(d.x)S.brs.splice(d.x,1);else return;drawB();draw()};
+$('addb').onclick=()=>{const p=plan();S.brs.push({t:val((p.dep+p.arr)/2),w:true});drawB();draw()};if(S.stop||S.brs.length)$('more').open=true;
+for(const k of ['dep','arr','stop'])$(k).oninput=e=>{if(k!=='stop'&&!e.target.value)return;S[k]=e.target.value;if(k==='arr')S.man=true;if(k==='dep'){S.man=false;autoArr()}draw()};
+
+// 音。イヤホンの確認(earOK)が済むまで音は出さない
+let ac,noise,ng,earOK=false,after=null,back=null;
+const loud=()=>S.out==='ear'&&earOK;let spkOK=S.spk;
+function tone(){audio();[-1,1].forEach((p,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+.1+i*.9;o.frequency.value=440;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.08);g.gain.linearRampToValueAtTime(0,t+.6);o.connect(g);if(ac.createStereoPanner){const n=ac.createStereoPanner();n.pan.value=p;g.connect(n).connect(ac.destination)}else g.connect(ac.destination);o.start(t);o.stop(t+.7)})}
+const EP='小さな音を左、右の順に鳴らしました。耳だけで聞こえたか確かめてください。';
+function guard(cb,ret=null){$('espk').hidden=true;if(S.out==='vib'||earOK){cb();return}after=cb;back=ret;$('ep').textContent=EP;show('ear');tone()}
+$('eag').onclick=()=>{$('ep').textContent=EP;tone()};
+$('eng').onclick=()=>{$('ep').textContent='イヤホンを外して本体の音量を0にし、つなぎ直してから音量を上げて、「もう一度鳴らす」を押してください。'};
+const pass=()=>{const f=after;after=null;show(back);f&&f()};
+$('eok').onclick=()=>{earOK=true;pass()};
+$('evb').onclick=()=>{S.out='vib';draw();pass()};
+$('ecl').onclick=()=>{after=null;show(back)};
+if(navigator.mediaDevices&&navigator.mediaDevices.addEventListener)navigator.mediaDevices.addEventListener('devicechange',()=>{spkOK=false;amb();if(!earOK)return;earOK=false;if(noise)stopNoise(.02);testOff();if(S.run&&S.out==='ear')$('warn').hidden=false});
+const flash=()=>{$('ring').className='ov '+(loud()?'dim':'fl')};
+const sess=t=>{try{if(navigator.audioSession)navigator.audioSession.type=t}catch(e){}};
+function audio(){
+  sess('playback');if(!ac){
+    ac=new (window.AudioContext||window.webkitAudioContext)()}
+  if(ac.state!=='running')ac.resume().catch(()=>{});return ac}
+// 収録BGM: [名前, 説明, ループ1周の秒数]。ファイルの前後0.5秒は継ぎ目用の余白
+const BG={"night": ["夜の高速道路 (Night Highway)", "低いシンセと淡いピアノ", 193.892744], "window": ["雨の車窓 (Rainy Window)", "雨音とやわらかなピアノ", 169.714082], "snow": ["雪の峠道 (Snowy Pass)", "長く静かな持続音", 446.293084], "star": ["星のオルゴール (Starry Music Box)", "ゆっくりした子守歌", 184.069456], "noon": ["昼のうたた寝 (Midday Nap)", "短い仮眠に合うローファイ", 101.985601], "dawn": ["暁の停留所 (Dawn Bus Stop)", "夜行バスに合う静かな音色", 225.232245]};
+// 録音と楽器の音: 形式はBGMと同じ
+const NA={rain:["静かな雨 (Gentle Rain)", "しとしと降り続く雨", 75.0],nwr:["夜風と雨 (Night Wind & Rain)", "風にまじる雨音", 75.0],storm:["遠い雷雨 (Distant Storm)", "雷をやわらげた嵐の音", 70.0],wave:["静かな波音 (Gentle Ocean)", "浜辺に寄せる波", 83.0],river:["山の小川 (Mountain Stream)", "澄んだ水の流れ", 75.0],gale:["木々を渡る風 (Forest Breeze)", "低く吹き抜ける風", 75.0],fire:["焚き火の音 (Night Campfire)", "薪がはぜる小さな音", 70.0],bug:["夏の夜の虫 (Summer Night)", "草むらの虫の声", 72.0],camp:["川辺の夜 (Riverside Night)", "川と虫と、遠くの焚き火", 72.0],bird:["森の小鳥 (Forest Birds)", "朝の目覚め前や昼寝に", 85.0]};
+const RH={train:["夜汽車の揺れ (Night Train)", "車内に響く線路の音", 63.804989],boat:["小舟の揺れ (Rocking Boat)", "船体に当たる水の音", 72.0],heart:["やさしい鼓動 (Heartbeat)", "ゆっくりした低い心音", 35.555556]};
+const MU={piano:["真夜中のピアノ (Midnight Piano)", "響きの長い静かなピアノ", 73.599977],box:["子守歌のオルゴール (Lullaby Box)", "三拍子のやさしい旋律", 72.96],harp:["月のハープ (Moonlit Harp)", "ゆるやかにほどける弦", 65.28],guitar:["木陰のギター (Quiet Guitar)", "指でつまびくギター", 67.2],koto:["庭の琴 (Garden Koto)", "間の多い和の響き", 73.599977],kalimba:["雫のカリンバ (Kalimba Drops)", "丸い音の親指ピアノ", 58.88],pad:["遠い弦楽 (Distant Strings)", "ゆっくり移る弦の和音", 80.0],bowl:["響きの鉢 (Singing Bowl)", "余韻の長い鉢の音", 88.0]};
+const FI={...BG,...NA,...RH,...MU};
+const BL={};let dec=null;
+const load=k=>BL[k]||(BL[k]=fetch(`${BG[k]?'bgm':'snd'}-${k}.mp3`).then(q=>{if(!q.ok)throw 0;return q.arrayBuffer()}).catch(e=>{delete BL[k];throw e}));
+async function track(k){if(dec&&dec.k===k)return dec.b;const a=await load(k),O=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+  const b=await new Promise((ok,ng)=>{const p=new O(2,1,24000).decodeAudioData(a.slice(0),ok,ng);if(p&&p.catch)p.catch(ng)});dec={k,b};return b}
+// 深く眠るための音。突然の音を入れず、低めで変化をゆるやかにした合成音
+const DP=[['deep','深い静けさ (Deep Quiet)','乗り物の騒音をやわらげる低い音'],['cabin','雲の上の客室 (Cabin Hum)','飛行機の中のような一定の音'],['roof','遠い屋根の雨 (Distant Rain)','雨粒の音を抑えたやわらかい雨'],['tide','ゆっくり寄せる波 (Slow Tide)','12秒でひとつ寄せて返す'],['wind','夜の森の風 (Forest Wind)','ゆるやかに揺れる風'],['hush','雪の夜の静寂 (Snowy Hush)','いちばん控えめな、こもった音'],['drone','眠りの響き (Sleep Drone)','旋律のない低い和音'],['breath','呼吸の波 (Breathing Wave)','4秒で吸い、6秒で吐く速さ']];
+const PI2=Math.PI*2,cy=(t,n,L,p=0)=>Math.sin(PI2*n*t/L+p),swell=(t,T,u)=>{t=((t%T)+T)%T;return t<u?.5-.5*Math.cos(Math.PI*t/u):.5+.5*Math.cos(Math.PI*(t-u)/(T-u))};
+// n: ノイズの層 [下限Hz, 上限Hz, 大きさ, 揺れ]、t: 音の層 [Hz, 大きさ, 揺れの回数]
+const DS={deep:{L:36,n:[[25,190,1],[70,650,.3]]},cabin:{L:36,n:[[35,340,.8],[250,1500,.22]],t:[[84,.02,3],[126,.012,5]]},
+roof:{L:36,n:[[220,1900,.6,t=>1+.08*cy(t,2,36)],[50,420,.5]]},tide:{L:48,n:[[40,420,.8,t=>.3+.7*swell(t,12,5)],[250,1700,.55,t=>.05+.95*swell(t-.8,12,4.500)**1.700]]},
+wind:{L:48,n:[[170,720,.9,t=>.55+.25*cy(t,2,48)+.14*cy(t,5,48,1.300)],[35,240,.6,t=>.75+.2*cy(t,3,48,2)]]},hush:{L:36,n:[[40,330,1]]},
+drone:{L:24,n:[[40,260,.25]],t:[[82.400,.1,1],[110,.13,1],[110.200,.1,2],[164.800,.07,2],[220,.035,1],[277.200,.02,3]]},breath:{L:40,n:[[110,760,.9,t=>.16+.84*swell(t,10,4)],[35,220,.45]]}};
+function deepBuf(k){const D=DS[k],sr=24000,n=sr*D.L,x=sr*3,o=ac.createBuffer(2,n,sr);
+  for(let c=0;c<2;c++){const d=o.getChannelData(c);
+    for(const [lo,hi,g,e] of D.n){const a=new Float32Array(n+x),h=1-Math.exp(-PI2*hi/sr),l=1-Math.exp(-PI2*lo/sr),G=g*Math.sqrt(1000/hi)*.9;let p=0,r=0,u=0,v=0,w=0;
+      for(let i=0;i<n+x;i++){p+=h*(Math.random()*2-1-p);r+=h*(p-r);u+=h*(r-u);v+=l*(u-v);w+=l*(u-v-w);a[i]=u-v-w}
+      for(let i=0;i<n;i++){const f=i/x,y=f<1?a[i]*Math.sqrt(f)+a[n+i]*Math.sqrt(1-f):a[i];d[i]+=y*G*(e?e(i/sr+c*.35):1)}}
+    // 周波数を1周の整数倍に合わせ、継ぎ目をなくす
+    for(const [f,g,m] of D.t||[]){const F=Math.round(f*D.L)/D.L;for(let i=0;i<n;i++){const t=i/sr;d[i]+=g*(.7+.3*cy(t,m,D.L,c*1.500))*Math.sin(PI2*F*t)}}}
+  return o}
+// 聴こえる大きさをそろえる倍率
+const GN={"deep": 0.776, "cabin": 0.841, "roof": 0.804, "tide": 1.059, "wind": 1.175, "hush": 0.741, "drone": 0.624, "breath": 1.0, "road": 0.442, "air": 0.785, "white": 0.562, "pink": 0.442};
+const SG=[['ノイズ',[['road','低い走行音'],['air','送風'],['white','ホワイトノイズ'],['pink','ピンクノイズ']]]];
+const LP={road:320,air:1400,white:9000,pink:5000},BC={};
+function buf(k){
+  if(BC[k])return BC[k];
+  for(const z in BC)if(DS[z])delete BC[z];
+  if(DS[k])return BC[k]=deepBuf(k);
+  const sr=ac.sampleRate,len=24,n=sr*len,o=ac.createBuffer(1,n,sr),d=o.getChannelData(0),R=Math.random;
+  const bed=(g,fn)=>{const x=sr>>1,a=new Float32Array(n+x);let b=0,l=0,p0=0,p1=0,p2=0;
+    for(let i=0;i<n+x;i++){const w=R()*2-1;b=(b+.02*w)/1.02;l+=.12*(w-l);p0=.99765*p0+w*.099046;p1=.963*p1+w*.2965164;p2=.57*p2+w*1.0526913;a[i]=g*fn({w,b,l,p:(p0+p1+p2+w*.1848)*.12,t:i/sr})}
+    for(let i=0;i<n;i++){const q=i/x;d[i]+=q<1?a[i]*Math.sqrt(q)+a[n+i]*Math.sqrt(1-q):a[i]}};
+  ({road:()=>bed(3,v=>v.b),air:()=>bed(.55,v=>v.l),white:()=>bed(.16,v=>v.w),pink:()=>bed(.7,v=>v.p)})[k]();
+  return BC[k]=o}
+// 自分の音源
+let files=[],idb=null;
+const DB=new Promise(ok=>{try{const q=indexedDB.open('travelsleep',1);q.onupgradeneeded=()=>q.result.createObjectStore('f',{keyPath:'id'});q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)}catch(e){ok(null)}});
+DB.then(d=>{idb=d;if(!d)return;const q=d.transaction('f').objectStore('f').getAll();q.onsuccess=()=>{files=[...q.result,...files];drawS()}}).catch(()=>{});
+const put=x=>new Promise((ok,ng)=>{if(!idb){ng();return}const t=idb.transaction('f','readwrite');t.objectStore('f').put(x);t.oncomplete=ok;t.onerror=t.onabort=ng});
+const say=t=>{$('merr').textContent=t;$('merr').hidden=!t};
+const EMB=self===top&&location.protocol.startsWith('http');
+const yid=u=>{try{const x=new URL(u),h=x.hostname.replace(/^(www|m|music)\./,'');const i=h==='youtu.be'?x.pathname.slice(1):h==='youtube.com'?x.searchParams.get('v')||(x.pathname.match(/^\/(?:shorts|live|embed)\/([^/]+)/)||[])[1]:'';return /^[\w-]{11}$/.test(i||'')?i:''}catch(e){return ''}};
+const lk=()=>S.links.find(x=>'l:'+x.id===S.snd),fl=()=>files.find(x=>'f:'+x.id===S.snd);
+const canPlay=()=>S.snd!=='none'&&!(lk()&&!(EMB&&yid(lk().u)));
+const WV=`<span class="wv" aria-hidden="true">${[6,12,20,26,14,8,18,24,10,6].map((h,i)=>`<i style="height:${h}px;animation-delay:-${i*.17}s"></i>`).join('')}</span>`;
+let cat='';$('cat').onclick=e=>{const c=e.target.dataset.c;if(c){cat=c;drawS();scrollTo(0,0);e.target.scrollIntoView({inline:'center',block:'nearest'})}};
+function mini(){const y=$('try').dataset.on==='1',t=$('nav').querySelector('[aria-current]');$('mini').hidden=!t||t.dataset.t==='home'||S.snd==='none'||!(y||t.dataset.t==='music'&&canPlay());$('ms').textContent=y?/^読み込み/.test($('try').textContent)?'読み込み中…':'再生中':'停止中';$('mu').setAttribute('href',y?'#pause':'#play');$('mp').setAttribute('aria-label',y?'止める':'再生する')}
+$('mp').onclick=()=>$('try').click();$('mo').onclick=()=>{cat='';go('music');drawS()};
+function drawS(){
+  const dp=v=>DP.find(q=>q[0]===v),nm=v=>FI[v]?FI[v]:dp(v)?dp(v).slice(1):(SG.flatMap(g=>g[1]).find(q=>q[0]===v)||[])[1]?[SG.flatMap(g=>g[1]).find(q=>q[0]===v)[1]]:v==='none'?['音なし']:[(fl()||lk()||{n:'音源'}).n];
+  const row=(v,n,sub,del='')=>`<div><button class="s" data-v="${v}" aria-pressed="${S.snd===v}"><span class="pb">${v==='none'?ic('moon'):ic('play')+ic('pause')}</span><span>${esc(n).replace(/ \(([^)]*)\)$/,' <em>$1</em>')}${sub?`<small>${sub}</small>`:''}</span>${S.snd===v&&v!=='none'?WV:''}</button>${del}</div>`;
+  const ls=a=>`<div class="ls">${a.join('')}</div>`,of=o=>Object.keys(o).map(k=>row(k,...o[k].slice(0,2))),CT={bgm:['BGM','',()=>of(BG)],deep:['深い眠り','突然の音がなく、変化がゆるやかです。',()=>DP.map(d=>row(...d))],na:['自然','本物の録音です。',()=>of(NA)],rh:['リズム','',()=>of(RH)],mu:['音楽','楽器の音色です。',()=>of(MU)],no:['ノイズ','',()=>[...SG[0][1].map(([v,t])=>row(v,t)),row('none','音なし')]],me:['自分の音源','',()=>[]]};
+  const v0=S.snd;if(!cat)cat=BG[v0]?'bgm':dp(v0)?'deep':NA[v0]?'na':RH[v0]?'rh':MU[v0]?'mu':v0[1]===':'?'me':'no';
+  if(!$('cat').children.length)$('cat').innerHTML=Object.keys(CT).map(k=>`<button data-c="${k}">${CT[k][0]}</button>`).join('');for(const b of $('cat').children)b.setAttribute('aria-pressed',b.dataset.c===cat);
+  $('cin').hidden=cat==='me';$('cme').hidden=cat!=='me';$('cn').textContent=CT[cat][0];$('cs').textContent=CT[cat][1];$('cs').hidden=!CT[cat][1];$('snd').innerHTML=ls(CT[cat][2]());$('mn').textContent=nm(v0)[0].replace(/ \([^)]*\)$/,'');mini();
+  $('mine').innerHTML=[...files.map(x=>['f:'+x.id,x.n,'音声ファイル']),...S.links.map(x=>['l:'+x.id,x.n,yid(x.u)?'YouTube':'リンク'])].map(([i,n,k])=>row(i,n,k,`<button data-x="${i}" class="tr" aria-label="${esc(n)}を削除">${ic('trash')}</button>`)).join('')||'<p class="soft" style="margin-bottom:8px">手持ちの音声ファイルや、聴きたいページのリンクを登録できます。</p>';
+  const rec=E[S.env].s;$('hs').innerHTML=(rec.includes(S.snd)?rec:[S.snd,...rec.slice(0,3)]).map(v=>row(v,nm(v)[0])).join('');
+  const l=lk();$('lnk').hidden=!l||canPlay();$('try').disabled=!canPlay();if(l){$('lopen').href=l.u;$('lopen').textContent=(yid(l.u)?'YouTube':'リンク先')+'で開く';$('lnote').textContent='この音源はアプリの中では再生できません。別の画面で再生してから、ここへ戻って眠ってください。戻ると再生が止まる機種では使えません。アラームの前にも自動では止まらないので、YouTube側のスリープタイマーなどで止めてください。'}}
+const setS=v=>{say('');if(FI[v])load(v).catch(()=>{});const was=noise;if(noise)stopNoise();S.snd=v;save();drawS();if(was&&canPlay()&&loud())playNoise()};
+// 行を押すと選んで再生、もう一度で停止
+const tap=v=>{if(v===S.snd){if(canPlay())$('try').click();return}const l=v[0]==='l'&&v[1]===':';if(noise)stopNoise();setS(v);if(canPlay())$('try').click();if(l)go('music')};
+const pmo=new MutationObserver(()=>{document.body.classList.toggle('playing',$('try').dataset.on==='1');mini()});pmo.observe($('try'),{attributes:true,childList:true});
+$('snd').onclick=$('mine').onclick=$('hs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset.x;if(b.dataset.v){tap(b.dataset.v);return}
+  if(S.snd===x){if(noise)stopNoise();S.snd='road'}const i=x.slice(2),fo=files.find(q=>q.id===i),lo=S.links.find(q=>q.id===i);toast('音源を削除しました','取り消す',()=>{if(x[0]==='f'){files.push(fo);put(fo).catch(()=>{})}else S.links.push(lo);save();drawS()});
+  if(x[0]==='f'){files=files.filter(q=>q.id!==i);if(idb)idb.transaction('f','readwrite').objectStore('f').delete(i)}else S.links=S.links.filter(q=>q.id!==i);save();drawS()};
+$('mf').onchange=async e=>{say('');const fs=[...e.target.files];e.target.value='';for(const q of fs){
+  if(!/^audio\//.test(q.type)&&!/\.(mp3|m4a|wav|ogg|aac|flac)$/i.test(q.name)){say('音声ファイルを選んでください。');continue}
+  const x={id:uid(),n:q.name.replace(/\.[^.]+$/,'').slice(0,40),b:q};files.push(x);S.snd='f:'+x.id;
+  try{await put(x)}catch(_){say('この端末に保存できませんでした。画面を閉じるまでは使えます。')}}if(noise)stopNoise();save();drawS()};
+$('ladd').onclick=()=>{let u='';try{const x=new URL($('lu').value.trim());if(x.protocol==='https:')u=x.href}catch(e){}if(!u){say('https:// で始まるリンクを入れてください。');return}say('');
+  const x={id:uid(),n:$('ln').value.trim()||(yid(u)?'YouTubeの音源':new URL(u).hostname),u};S.links.push(x);$('ln').value=$('lu').value='';$('ld').open=false;setS('l:'+x.id)};
+const lv=()=>(S.vol/100)**2*.9;
+function stopNoise(f=.4){if(!noise)return;const t=ac.currentTime;ng.gain.cancelScheduledValues(t);ng.gain.setTargetAtTime(0,t,f/3);noise.forEach(s=>s.stop(t+f+.2));noise=null;$('try').textContent='音を試す';delete $('try').dataset.on}
+function playNoise(){
+  if(!loud())return;audio();stopNoise();if(!canPlay())return;
+  const F=fl(),l=lk();if(!F&&!l&&!LP[S.snd]&&!FI[S.snd]&&!DS[S.snd]){S.snd='road';drawS()}
+  $('try').textContent='音を止める';$('try').dataset.on=1;
+  if(FI[S.snd]){const k=S.snd;let off=false,s=null;ng=ac.createGain();ng.gain.value=0;ng.connect(ac.destination);const G=ng,me=noise=[{stop(t){off=true;if(s)s.stop(t)}}];
+    if(!dec||dec.k!==k)$('try').textContent='読み込み中(押すと中止)';
+    track(k).then(b=>{if(off)return;s=ac.createBufferSource();s.buffer=b;s.loop=true;s.loopStart=.5;s.loopEnd=.5+FI[k][2];s.connect(G);s.start(0,.5);G.gain.setTargetAtTime(lv(),ac.currentTime,S.run?2.5:.6);$('try').textContent='音を止める'})
+      .catch(()=>{if(off||noise!==me)return;stopNoise();say('音源を読み込めなかったので、代わりに走行音を流します。通信を確かめてください。');S.snd='road';drawS();playNoise()});return}
+  if(F||l){ng=ac.createGain();ng.gain.value=0;ng.connect(ac.destination);ng.gain.setTargetAtTime(lv(),ac.currentTime,.6);
+    if(l){const h=$(S.run?'yts':'ytp'),i=yid(l.u),y=document.createElement('iframe');y.className='yt';y.title=l.n;y.allow='autoplay; encrypted-media';y.referrerPolicy='strict-origin-when-cross-origin';y.src=`https://www.youtube-nocookie.com/embed/${i}?autoplay=1&playsinline=1&loop=1&playlist=${i}&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;h.replaceChildren(y);const v=()=>y.contentWindow&&y.contentWindow.postMessage(JSON.stringify({event:'command',func:'setVolume',args:[S.vol]}),'*');y.onload=()=>setTimeout(v,800);const cmd=(func,args=[])=>y.contentWindow&&y.contentWindow.postMessage(JSON.stringify({event:'command',func,args}),'*');
+      noise=[{vol:v,stop(t){const ms=(t-ac.currentTime)*1000,off=()=>{cmd('pauseVideo');y.remove()};if(ms<900){off();return}
+        const t0=Date.now(),v0=S.vol,q=setInterval(()=>{const p=(Date.now()-t0)/ms;if(p>=1||!y.isConnected){clearInterval(q);off()}else cmd('setVolume',[Math.round(v0*(1-p))])},400)}}];return}
+    const a=new Audio(),u=URL.createObjectURL(F.b);a.loop=true;a.src=u;ac.createMediaElementSource(a).connect(ng);noise=[{stop(t){setTimeout(()=>{a.pause();a.removeAttribute('src');URL.revokeObjectURL(u)},Math.max(0,t-ac.currentTime)*1000)}}];const me=noise;a.play().catch(()=>{if(noise===me){stopNoise();say('このファイルは再生できませんでした。別の形式(MP3など)を試してください。')}});return}
+  const s=ac.createBufferSource(),f=ac.createBiquadFilter(),m=ac.createGain();s.buffer=buf(S.snd);s.loop=true;
+  f.type='lowpass';f.frequency.value=LP[S.snd]||8000;ng=ac.createGain();ng.gain.value=0;
+  const lvl=ac.createGain();lvl.gain.value=GN[S.snd]||1;s.connect(f).connect(lvl).connect(m).connect(ng).connect(ac.destination);noise=[s];
+  s.start();ng.gain.setTargetAtTime(lv(),ac.currentTime,.6)}
+$('try').onclick=()=>{if(noise){stopNoise();return}if(S.out==='vib'){S.out='ear';draw()}guard(playNoise)};
+$('avol').oninput=e=>{S.avol=+e.target.value;sv();save()};
+const sv=()=>{for(const [i,v] of [['vol',S.vol],['vol2',S.vol],['avol',S.avol],['sfxv',S.sfxv],['ambv',S.ambv],['bgsv',S.bgsv]]){$(i).value=v;$(i).style.setProperty('--p',i==='avol'?(v-10)/.9+'%':v+'%')}};
+$('vol').oninput=$('vol2').oninput=e=>{S.vol=+e.target.value;sv();if(noise){ng.gain.setTargetAtTime(lv(),ac.currentTime,.1);noise[0].vol&&noise[0].vol()}save()};
+// 操作音とアプリのBGM。眠る画面やアラーム、音源の再生中は鳴らさない。本体からは、許可したときだけ鳴らす
+const AT={d:["appd",89.302313],n:["appn",87.272721]};let gest=false;
+const can=()=>S.out==='ear'&&!S.run&&!ringT&&(earOK||S.spk&&spkOK);
+const actx=()=>{if(!ac){if(!earOK)sess('ambient');ac=new (window.AudioContext||window.webkitAudioContext)()}if(ac.state!=='running')ac.resume().catch(()=>{});return ac};
+const amv=()=>(S.ambv/100)**1.5*.8;
+// BGM(m)と、選んだ環境の音(e)を、別々の層として重ねる。警笛と汽笛は、ときどき1回だけ鳴らす
+const EV={train:['電車の走行音、話し声、ときどき警笛','horn'],air:['飛行機の飛行音'],bus:['バスの走行音'],ship:['船の走行音、話し声、ときどき汽笛','whistle2'],bed:['川のせせらぎ、風、鈴虫']};
+// 時間帯で変わる音: 船は夜だけウミネコが休み、宿は昼だけ鈴虫が蝉に変わる
+const EVP=()=>{const p=SKN[S.sky]?S.sky:phase();return S.env==='ship'&&p!=='n'?['env-ship-d','船の走行音、話し声、ウミネコ、ときどき汽笛']:S.env==='bed'&&p==='d'?['env-bed-d','川のせせらぎ、風、ニイニイゼミ']:['env-'+S.env,EV[S.env][0]]};
+const evv=()=>(S.bgsv/100)**1.5*.8,LY={m:null,e:null},BF={m:{},e:{},h:{}};
+const abuf=async(l,f)=>{const c=BF[l];if(c.f!==f){const a=await fetch(`snd-${f}.mp3`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}),O=window.OfflineAudioContext||window.webkitOfflineAudioContext;const b=await new Promise((ok,ng)=>{const p=new O(2,1,32000).decodeAudioData(a,ok,ng);if(p&&p.catch)p.catch(ng)});BF[l]={f,b};return b}return c.b};
+function layer(l,f,dur,vol){const o=LY[l];if(o&&o.f!==f){const t=ac.currentTime;LY[l]=null;o.off=true;clearTimeout(o.ht);o.g.gain.cancelScheduledValues(t);o.g.gain.setTargetAtTime(0,t,.3);if(o.s)o.s.stop(t+2)}
+  if(!f||LY[l])return;actx();const me=LY[l]={f,g:ac.createGain()};me.g.gain.value=0;me.g.connect(ac.destination);
+  abuf(l,f).then(b=>{if(me.off)return;const s=me.s=ac.createBufferSource();s.buffer=b;s.loop=true;s.loopStart=.5;s.loopEnd=.5+dur;s.connect(me.g);s.start(0,l==='e'?.5+Math.random()*dur:.5);me.g.gain.setTargetAtTime(vol(),ac.currentTime,.8);if(l==='e'&&EV[S.env][1])horn(me,EV[S.env][1],14+Math.random()*8)})
+   .catch(()=>{if(LY[l]!==me)return;if(l==='m'){LY.m=null;S.amb=false;save();amS();toast('BGMを読み込めませんでした')}else me.err=true})}
+function horn(me,n,w){me.ht=setTimeout(()=>{if(me.off)return;abuf('h','env-'+n).then(b=>{if(me.off)return;const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=.7+Math.random()*.3;s.buffer=b;s.connect(g).connect(me.g);s.start()}).catch(()=>{});horn(me,n,75+Math.random()*75)},w*1000)}
+function amb(){const k=/[ad]/.test(SKN[S.sky]?S.sky:phase())?'d':'n',w=S.amb&&gest&&can()&&!noise&&!document.hidden&&$('ear').hidden;
+  const ev=EVP();$('bgmb').setAttribute('aria-pressed',!!(S.amb&&can()));$('bgn').textContent='いまの環境: '+ev[1];
+  layer('m',w&&AT[k][0],AT[k][1],amv);layer('e',w&&S.bgs&&ev[0],76,evv)}
+setInterval(amb,700);document.addEventListener('visibilitychange',amb);
+function amS(){for(const k of['sfx','amb','bgs','spk'])$(k).checked=S[k];amb()}
+function ambOn(on){S.tip=true;gest=true;if(!on){S.amb=false;save();amS();return}
+  if(S.out!=='ear'){S.amb=false;amS();toast('「振動と光だけ」の間は、音を出しません','設定を開く',()=>go('set'));return}
+  const f=()=>{S.amb=true;save();amS();pip('ok')};if(can()){f();return}
+  amS();guard(f);$('espk').hidden=false}
+$('espk').onclick=()=>{after=null;S.spk=spkOK=true;show(null);S.amb=true;save();amS();pip('ok')};
+$('bgmb').onclick=()=>ambOn(!(S.amb&&can()));$('amb').onchange=e=>ambOn(e.target.checked);$('sfx').onchange=e=>{S.sfx=e.target.checked;save()};
+$('spk').onchange=e=>{S.spk=spkOK=e.target.checked;gest=true;save();amS();pip('on')};
+$('ambv').oninput=e=>{S.ambv=+e.target.value;sv();if(LY.m)LY.m.g.gain.setTargetAtTime(amv(),ac.currentTime,.1);save()};
+$('bgsv').oninput=e=>{S.bgsv=+e.target.value;sv();if(LY.e)LY.e.g.gain.setTargetAtTime(evv(),ac.currentTime,.1);save()};$('bgs').onchange=e=>{S.bgs=e.target.checked;save();amb()};
+$('sfxv').oninput=e=>{S.sfxv=+e.target.value;sv();save()};$('sfxv').onchange=()=>pip('sel');
+// 木琴とガラスの間のような短い音。BGMと同じヘ長調の音だけを使う: [高さHz, 遅れ秒, 大きさ, 余韻秒]
+const FX={tap:[[1046.5,0,.5,.07]],sel:[[880,0,.4,.07],[1174.7,.045,.45,.12]],on:[[880,0,.4,.08],[1396.9,.07,.45,.16]],off:[[1174.7,0,.4,.08],[784,.07,.4,.14]],open:[[523.3,0,.35,.12],[784,.05,.35,.14],[1046.5,.1,.3,.2]],close:[[1046.5,0,.3,.1],[784,.05,.3,.12],[523.3,.1,.32,.16]],ok:[[698.5,0,.4,.16],[880,.08,.4,.18],[1046.5,.16,.4,.22],[1396.9,.24,.42,.4]],del:[[440,0,.5,.1],[349.2,.07,.5,.18]],err:[[349.2,0,.5,.08],[349.2,.12,.5,.12]],tick:[[1760,0,.14,.025]],go:[[1396.9,0,.35,.5],[1046.5,.16,.35,.6],[880,.34,.34,.8],[698.5,.56,.36,1.3]],tab0:[[698.5,0,.45,.1]],tab1:[[880,0,.45,.1]],tab2:[[1046.5,0,.45,.1]],tab3:[[1174.7,0,.45,.1]]};
+function pip(k){if(!S.sfx||!S.sfxv||!can()||!FX[k])return;actx();const V=(S.sfxv/100)**1.5*.4,t0=ac.currentTime+.004;
+  for(const [f,d,a,r] of FX[k])for(const [m,b,q] of[[1,1,1],[3.93,.16,.35],[2,.12,.7]]){const o=ac.createOscillator(),g=ac.createGain(),t=t0+d;o.frequency.value=f*m;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a*b*V,t+.004);g.gain.setTargetAtTime(0,t+.004,r*q);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+r*q*7+.05)}}
+document.addEventListener('click',e=>{gest=true;if(!e.isTrusted)return;const t=e.target,b=t.closest('button,summary,input[type=checkbox],label.fl0');
+  if(t.tagName==='DIALOG')pip('close');else if(!b||b.disabled||/^(bgmb|amb|spk|fsave)$/.test(b.id));
+  else pip(b.parentNode===$('nav')?'tab'+[...b.parentNode.children].indexOf(b):b.id==='start'?'go':b.type==='checkbox'?b.checked?'on':'off':b.tagName==='SUMMARY'?b.parentNode.open?'close':'open':/^(radd|hbtn|hb2)$/.test(b.id)||b.dataset.e?'open':/^(hx|fcan)$/.test(b.id)?'close':b.dataset.x?'del':b.closest('.seg,#env,#cat')||b.dataset.s?'sel':'tap');setTimeout(amb)},true);
+
+function chime(g){[392,494,587].forEach((f,i)=>{const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime+i*.2;o.type='sine';o.frequency.value=f;v.gain.setValueAtTime(0.0001,t);v.gain.exponentialRampToValueAtTime(g,t+.03);v.gain.exponentialRampToValueAtTime(.0001,t+.5);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+.55)})}
+function bell(){clearInterval(ringT);let n=0;const f=()=>{if(loud()){audio();chime(Math.min(1,.15+n++*.05)*(S.avol/100)**1.5*.7)}flash();try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}};f();ringT=setInterval(f,1300)}
+function testOff(){if(ringT&&!S.run){hush();$('test').textContent='アラームを試す'}}
+function hush(){clearInterval(ringT);ringT=null;try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}}
+
+$('hyt').textContent=EMB?'このページではYouTubeをアプリの中で再生できます。始まらないときは、動画の再生ボタンを押してください。':'このページではYouTubeをアプリの中で再生できないため、別の画面で開きます。その場合、アラームの前に自動では止まりません。';
+$('hb2').onclick=$('hbtn').onclick=()=>{$('help').showModal();$('help').scrollTop=0};$('hx').onclick=()=>$('help').close();
+// 現在地
+const WEB=self===top&&location.protocol.startsWith('http')&&!!navigator.geolocation;
+let pos=null,fx=[],wid=null,mt=0;const demo=null;
+const live=()=>pos&&!demo&&Date.now()-pos.t<9e4;
+const near=p=>{let b=null,d=1e9;for(const n in P){const k=km(p,P[n]);if(k<d){d=k;b=n}}return{n:b,d}};
+const dirs=['北','北東','東','南東','南','南西','西','北西'];
+const whe=p=>{const c=near(p);if(c.d<4)return c.n+'付近';if(c.d>150)return'沖合か、日本の外';const o=P[c.n],a=Math.atan2((p[1]-o[1])*Math.cos(p[0]*Math.PI/180),p[0]-o[0]);return`${c.n}の${dirs[(Math.round(a/(Math.PI/4))+8)%8]} 約${Math.round(c.d)}km`};
+const byName=n=>{const k=Object.keys(P).filter(x=>x.split('・').some(y=>n.includes(y))).sort((a,b)=>b.length-a.length)[0];return k?P[k]:null};
+const dest=()=>S.run?S.run.d:cur()&&cur().pos?cur().pos:!S.stop&&MR&&!MR.smp&&!MR.rough?TMap.ll(MR.b):S.stop?byName(S.stop):cur()?byName(cur().b):null;
+// 直近数分の移動から、平均の速さ(km/h)を出す
+const spd=()=>{if(fx.length<2)return null;const a=fx[0],b=fx[fx.length-1],h=(b.t-a.t)/36e5;return h>.008?km(a.p,b.p)/h:null};
+const left=()=>{const d=dest();if(!pos||!d)return null;const k=km(pos.p,d),v=spd();return{k,m:v>15?k*1.25/v*60:null}};
+function onPos(p,acc,t){
+  pos={p,acc,t};if(acc<2000){fx.push({p,t});while(fx.length>2&&t-fx[0].t>24e4)fx.shift();
+    const R=S.run;if(R&&!demo){R.tr=R.tr||[];const l=R.tr[R.tr.length-1];if(!l||km(l,p)>.7){R.tr.push(p.map(x=>+x.toFixed(3)));if(R.tr.length>200)R.tr=R.tr.filter((_,i,a)=>i%2===0||i===a.length-1);save()}}}
+  if(Date.now()-mt>2500||demo){mt=Date.now();drawG2()}}
+const gsay=t=>{$('gerr').textContent=t;$('gerr').hidden=!t};
+function gstart(){gsay('');play=null;if(wid!=null)return;mt=0;S.gps=true;save();if(!pos)$('wt').textContent='GPSで位置を探しています…';
+  wid=navigator.geolocation.watchPosition(e=>{gsay('');onPos([e.coords.latitude,e.coords.longitude],e.coords.accuracy,Date.now())},e=>{
+    if(e.code===1){gstop();gsay('位置情報が許可されていません。スマホとブラウザの設定で、このページの位置情報を許可してください。')}else if(!live())gsay('GPSの電波を探しています。トンネルや屋内では届かないことがあります。')},{enableHighAccuracy:true,maximumAge:1e4,timeout:3e4});drawG2()}
+function gstop(){if(wid!=null)navigator.geolocation.clearWatch(wid);wid=null;pos=null;fx=[];S.gps=false;save();drawG2()}
+$('gon').onclick=()=>wid!=null?gstop():gstart();
+$('near').onchange=e=>{S.near=e.target.checked;save()};
+$('gset2').onclick=()=>{cur().pos=pos.p.map(x=>+x.toFixed(4));save();drawG2();$('gset2').textContent='覚えました';setTimeout(()=>{$('gset2').textContent='ここを降りる場所として覚える'},2500)};
+// 眠る画面の地図。はじめから開いておき、閉じたら次もそのまま
+let slit=0;const smOn=()=>S.smap!==false&&!bed(),BIGI=$('sbig').innerHTML;
+const slight=()=>{$('smap').classList.add('lit');clearTimeout(slit);slit=setTimeout(()=>$('smap').classList.remove('lit'),12e3)};
+const sbig=on=>{$('smap').classList.toggle('big',on);if(SV){SV.full=on;SV.ask()}$('sbig').setAttribute('aria-label',on?'地図を小さくする':'地図を大きく開く');$('sbig').innerHTML=on?'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>':BIGI};
+function smShow(){const on=!!S.run&&!!MR&&smOn(),w=$('smap');$('sleep').classList.toggle('mapon',on);$('smb').textContent=smOn()?'地図を隠す':'地図を見る';if(!on){if(!w.hidden){w.hidden=true;sbig(false)}return}
+  if(!w.hidden&&SV&&SV.r===MR)return;const first=w.hidden||!SV;w.hidden=false;if(!SV){SV=TMap.View(w,{on:()=>{$('sfol').setAttribute('aria-pressed',SV.follow);$('sall').setAttribute('aria-pressed','false')}});SV.cities=CT}
+  SV.set(MR,S.env);SV.move(GV.km,MR.off);if(first||!SV.zoomed)requestAnimationFrame(()=>SV.near())}
+$('smb').onclick=()=>{S.smap=!smOn();save();smShow();mstep();mtext();if(smOn())slight()};
+$('smap').addEventListener('pointerdown',slight);$('sbig').onclick=()=>sbig(!$('smap').classList.contains('big'));$('splus').onclick=()=>SV.zoom(1.7);$('sminus').onclick=()=>SV.zoom(1/1.7);$('sfol').onclick=()=>SV.near();$('sall').onclick=()=>{SV.fit();$('sall').setAttribute('aria-pressed','true')};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('smap').classList.contains('big'))sbig(false)});
+function mapSvg(pts,me,to,min){
+  const W=360,H=270,la=pts.map(p=>p[0]),lo=pts.map(p=>p[1]),c=[(Math.min(...la)+Math.max(...la))/2,(Math.min(...lo)+Math.max(...lo))/2],cs=Math.cos(c[0]*Math.PI/180);
+  const deg=Math.max(min/111,(Math.max(...la)-Math.min(...la))*1.5,(Math.max(...lo)-Math.min(...lo))*cs*1.5*H/W),z=H/deg,X=p=>[(W/2+(p[1]-c[1])*cs*z).toFixed(1),(H/2-(p[0]-c[0])*z).toFixed(1)],inn=([x,y],m=0)=>x>-m&&x<W+m&&y>-m&&y<H+m;
+  let land='';for(const r of COAST){let a=1e9,b=-1e9,l=1e9,g=-1e9;for(let i=0;i<r.length;i+=2){a=Math.min(a,r[i]);b=Math.max(b,r[i]);l=Math.min(l,r[i+1]);g=Math.max(g,r[i+1])}const p=X([b,l]),q=X([a,g]);if(+p[0]>W||+q[0]<0||+p[1]>H||+q[1]<0)continue;let s='';for(let i=0;i<r.length;i+=2)s+=(i?'L':'M')+X([r[i],r[i+1]]).join(' ');land+=s+'Z'}
+  // 街の名前は、重ならないものだけ出す
+  const box=[],free=b=>!box.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]);let ct='';
+  if(me){const [x,y]=X(me).map(Number);box.push([x-13,y-13,x+13,y+13])}
+  const o=me||c;for(const n of Object.keys(P).sort((a,b)=>(to&&P[b]===to)-(to&&P[a]===to)||km(P[a],o)-km(P[b],o))){const [x,y]=X(P[n]).map(Number);if(!inn([x,y]))continue;const w=n.length*12+8,L=x+w+8>W,b=L?[x-w-6,y-8,x-4,y+8]:[x+4,y-8,x+w+6,y+8];if(!free(b)||box.length>16){ct+=`<circle cx="${x}" cy="${y}" r="1.300" opacity=".5"/>`;continue}box.push(b,[x-4,y-4,x+4,y+4]);ct+=`<circle cx="${x}" cy="${y}" r="2.200"/><text x="${L?x-(P[n]===to?13:7):x+(P[n]===to?13:7)}" y="${y+4}"${L?' text-anchor="end"':''}>${n}</text>`}
+  return{X,W,H,svg:(tr)=>`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="移動の地図"><path d="${land}" fill="#1b2d70" stroke="#8fa0dc" stroke-width=".8"/><g fill="#dfe6fb" font-size="12">${ct}</g>${to&&me?`<path d="M${X(me)}L${X(to)}" stroke="#f8d890" stroke-width="1.200" stroke-dasharray="2 5" opacity=".7"/>`:''}${tr&&tr.length>1?`<path d="M${tr.map(p=>X(p).join(' ')).join('L')}" fill="none" stroke="#f8d890" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`:''}${to?`<path transform="translate(${X(to)}) scale(1.100)" fill="#ffeab8" d="m0-9 2.500 6 6.500.5-5 4.200 1.600 6.300L0 4.600-5.600 8-4 1.700l-5-4.200 6.500-.5Z"/>`:''}${me?`<g transform="translate(${X(me)})"><circle r="12" fill="#f8d890" opacity=".25"/><circle r="6" fill="#ffeab8" stroke="#0c1a48" stroke-width="2"/></g>`:''}</svg>`}}
+// ---- 道すじの上を動く地図 ----
+const SMP={bus:['仙台','山形',67],train:['仙台','東京',95],air:['羽田','新千歳',95],ship:['仙台','苫小牧',900]};
+let MR=null,GV=null,SV=null,mk='',play=null,CT=[],mvis=false,mlast=0,mauto=true;const mstill=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const BIG=new Set('札幌 函館 青森 盛岡 秋田 仙台 山形 福島 新潟 東京 横浜 静岡 名古屋 金沢 富山 京都 大阪 神戸 岡山 広島 松江 高松 高知 松山 福岡 長崎 熊本 鹿児島 那覇'.split(' '));
+const trip=()=>{const m=ride();if(S.run){const b=S.run.arr,a=cur()&&MR&&!MR.smp?b-m*M:Math.min(S.run.at||b-m*M,b-M);return{a,b,m}}const p=plan();return{a:p.dep,b:p.arr,m}};
+async function mload(){if(GV||mload.on)return;mload.on=1;$('mld').hidden=false;$('mld').textContent='地図を用意しています…';
+  try{await TMap.load()}catch(e){mload.on=0;$('mld').textContent='地図のデータを読み込めませんでした。通信できる場所で、もう一度開いてください。';return}
+  CT=TMap.cities(P).map(c=>({...c,big:BIG.has(c.n)}));GV=TMap.View($('map'),{on:mbtn});GV.cities=CT;$('mld').hidden=true;mroute();smShow();requestAnimationFrame(mloop)}
+const mbtn=()=>{$('mfol').setAttribute('aria-pressed',GV.follow);$('mall').setAttribute('aria-pressed','false')};
+// 選んでいる路線から道すじを作る
+let AL=[],ak='';
+const setR=r=>{MR=r;play=null;GV.set(r,S.env);GV.fit();mauto=true;mstep();smShow();mtext()};
+function useV(r){if(!r||r.sig===MR.sig)return;const t=MR.ti;if(!r.done){TMap.poi(r);r.done=1}r.ti=t;setR(r)}
+async function findV(k,x){ak=k;AL=[];drawV();let L=[];try{L=await TMap.alts(P,S.env,...x)}catch(e){}if(ak!==k)return;AL=L;const c=cur();if(c&&c.via)useV(L.find(r=>r.sig===c.via));drawV()}
+const VW={bus:'道',train:'路線',air:'空港',ship:'航路'};
+function drawV(){const v=$('via'),on=AL.length>1&&!MR.smp;v.hidden=!on;v.innerHTML=on?`<span>通る${VW[S.env]}を選べます</span>`+AL.map((r,i)=>`<button data-i="${i}" aria-pressed="${r.sig===MR.sig}">${esc(r.lb)}<small>約${kmt(r.km)}km</small></button>`).join(''):''}
+$('via').onclick=e=>{const b=e.target.closest('button'),c=cur();if(!b||!c)return;const r=AL[b.dataset.i];c.via=r.sig;c.vl=r.lb;save();useV(r);drawV();drawL()};
+function mroute(){if(!GV||bed())return;const c=cur(),x=c?[c.a,c.b,ride()]:SMP[S.env],k=[S.env,...x].join('|');if(k===mk)return;const same=mk.split('|').slice(0,3).join()===k.split('|').slice(0,3).join();mk=k;
+  let r=TMap.route(P,S.env,...x),bad=r.err;if(bad!=null)r=TMap.route(P,S.env,...SMP[S.env]);r.smp=!c||bad!=null;r.bad=bad;r.ti=r.smp?SMP[S.env].slice(0,2):[c.a,c.b];if(same&&MR&&(c&&c.via||Math.abs(MR.km-r.km)<.5))return;
+  MR=r;if(r.smp||r.rough){ak='';AL=[];drawV()}else{if(!r.sig&&S.env==='air')r.sig=[r.a.n,r.b.n].sort().join('+');findV(k,x)}play=null;GV.set(r,S.env);GV.fit();mauto=true;mstep()}
+const mlen=()=>Math.min(100,Math.max(36,26+MR.km/9))*1000;
+function mstep(now=Date.now()){if(!GV||!MR)return;const t=trip();let k=0,src='',off=null;
+  if(live()){const g=TMap.snap(MR,...pos.p);src='gps';if(!MR.smp&&g.d<(S.env==='ship'?6:S.env==='air'?60:.8+pos.acc/1000))k=g.k;else off=pos.p}
+  if(!src&&play){let f=(now-play)/mlen();if(f>1.04){play=now;f=0}k=TMap.prog(MR,f);src='play'}
+  if(!src){const f=(now-t.a)/(t.b-t.a);if((!MR.smp||S.run)&&f>=0&&f<=1){k=TMap.prog(MR,f);src='time'}else if(mauto&&!mstill&&!S.run&&mvis){play=now;src='play';GV.near()}}
+  GV.move(k,off);if(SV&&!$('smap').hidden)SV.move(k,off);MR.src=src;MR.off=off;return src}
+function mloop(){const n=performance.now(),sm=S.run&&!$('smap').hidden,see=!document.hidden&&MR&&!bed()&&(!S.run&&mvis||sm||$('mdl').open);
+  if(see&&n-mlast>=(play&&!S.run?24:sm?1900:480)){mlast=n;mstep();if(n-(mloop.t||0)>400){mloop.t=n;mtext()}}
+  if(see&&play&&!S.run)requestAnimationFrame(mloop);else setTimeout(mloop,sm?2000:S.run?5000:500);if(S.run&&!sm&&MR&&!document.hidden){mstep();mtext()}}
+const kmt=k=>k<10?k.toFixed(1):String(Math.round(k));
+function mtext(){if(!MR||!GV)return;const t=trip(),k=GV.km,o=MR.off,l=o&&left(),f=o?l?l.k:MR.km:MR.km-k,s=MR.src,p=GV.at(),nm=o?'道すじの外、':MR.nm[p.i],un={bus:'',train:'駅',air:'',ship:''}[S.env],nx=!o&&MR.poi.find(q=>q.k>k+.15&&q.k<MR.km-.3),ll=TMap.ll(p);
+  $('mrt').textContent=`${MR.ti[0]} → ${MR.ti[1]}`;$('mtag').textContent=s==='gps'?'GPSの位置':s==='time'?'時刻からの目安':s==='play'?(MR.smp?'見本の路線を再生中':'再生中'):'出発前';
+  const wh=S.env==='air'?(k<1?'出発地':f<1?'到着地':whe(ll).replace('沖合か、日本の外','海')+'の上空'):S.env==='ship'?(k<.3?'出港前':whe(ll).replace('沖合か、日本の外','沖合')):(nm?nm.replace(/、$/,'')+'、':'')+whe(ll);
+  $('wt').textContent=(MR.bad!=null?`「${MR.bad}」の場所がわからないため、見本を出しています。駅や市の名前で登録すると、道すじが出ます。`:s?`${wh}${nx?`。次は${nx.n}${/駅$/.test(nx.n)?'':un}`:''}`:`${hm(t.a)}になると、ここから走り出します`)+(MR.rough?'。航路のデータがないため、線はおおよそです':'');
+  const T=MR.smp?SMP[S.env][2]:t.m,lm=s==='time'?(t.b-Date.now())/M:null,v=s==='gps'?spd():MR.km/(T/60);$('mpr').style.transform=`scaleX(${k/MR.km})`;
+  $('g3').innerHTML=[[kmt(f)+'km',o?(l?'降りる場所まで':'道のり'):s?'残りの道のり':'道のり'],[v==null?'計測中':Math.round(v)+'km/h',s==='gps'?'いまの速さ':'平均の速さ'],[lm!=null?dur(lm):dur(T),lm!=null?'到着まで':'乗車時間']].map(a=>`<div><div class="n">${a[0]}</div><span class="soft">${a[1]}</span></div>`).join('');
+  $('mplay').textContent=play?'再生を止める':'走る様子を再生';$('mplay').hidden=s==='gps';
+  const R=S.run,w=R&&(s==='gps'||s==='time'||Date.now()<t.a);if(R){$('smc').textContent=hm(Date.now());$('smw').textContent=s?`${MR.smp&&s!=='gps'?'見本の路線 ':''}${wh}`:`${hm(t.a)}に出発`}$('where').hidden=!w;$('smb').hidden=!R||bed();if(w)$('where').textContent=!s?`${hm(t.a)}になると、地図の上を走り出します`:MR.smp&&s!=='gps'?`路線を登録していないため、見本(${MR.ti[0]} → ${MR.ti[1]})を走らせています`:`いま ${wh}、残り約${kmt(f)}km${s==='time'?'(時刻からの目安)':''}`}
+$('mplay').onclick=()=>{if(play){play=null;mauto=false}else{play=Date.now();GV&&GV.near()}mstep();mtext()};
+$('mplus').onclick=()=>GV&&GV.zoom(1.7);$('mminus').onclick=()=>GV&&GV.zoom(1/1.7);$('mfol').onclick=()=>GV&&GV.near();$('mall').onclick=()=>{if(GV){GV.fit();$('mall').setAttribute('aria-pressed','true')}};
+$('mbig').onclick=()=>{const d=$('mdl');if(d.open){d.close();return}d.append($('map'));d.showModal();if(GV){GV.full=true;GV.ask()}$('mbig').setAttribute('aria-label','地図を閉じる');$('mbig').innerHTML='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
+$('mdl').addEventListener('close',()=>{$('mapbox').append($('map'));if(GV){GV.full=false;GV.ask()}$('mbig').setAttribute('aria-label','地図を大きく開く');$('mbig').innerHTML='<svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>'});
+if(window.IntersectionObserver)new IntersectionObserver(e=>{mvis=e[e.length-1].isIntersecting;if(mvis&&!bed())mload()},{rootMargin:'200px'}).observe($('mapbox'));else{mvis=true;setTimeout(mload,500)}
+function drawG2(){$('gcard').hidden=bed();if(bed()){$('where').hidden=$('smb').hidden=$('smap').hidden=true;return}
+  $('gon').textContent=wid!=null?'GPSをやめる':'GPSの位置に合わせる';$('gon').hidden=!WEB;$('nck').hidden=wid==null;$('near').checked=S.near;
+  $('gn2').textContent=wid!=null?'位置はこの端末の中だけで使い、外へは送りません。':WEB?'ふだんは出発と到着の時刻から位置を計算します。GPSに合わせると、実際の位置で動きます。':'位置は出発と到着の時刻から計算した目安です。GPSは、ネットに置いたアプリのほうで使えます。';
+  $('gset2').hidden=!(live()&&cur()&&!S.run&&pos.acc<500);if(S.run)mload();mroute();mstep();smShow();mtext()}
+// 時刻のアラームはそのまま残し、早く着きそうなときだけ先に起こす
+function arriving(R,now){if(!S.near||!R.d||R.nd||!live()||pos.acc>1500||!R.al.some(a=>a.k==='prep'))return false;const l=left();if(R.d0==null){R.d0=l.k;save()}
+  return now-R.at>3*M&&l.k<R.d0*.8&&(l.k<2.5||l.m!=null&&l.m<=S.prep)}
+// 記録
+let lgone=null;const RT=['','よく眠れた','ふつう','眠れなかった'];
+function drawLog(){const L=S.logs,m=x=>(x.end-x.at)/M,mx=Math.max(1,...L.map(m)),good=L.filter(x=>x.rate===1).length;
+  $('ls3').hidden=!L.length;$('ls3').innerHTML=[[L.length+'回','記録'],[L.length?dur(L.reduce((s,x)=>s+m(x),0)/L.length):'','平均'],[good+'回','よく眠れた']].map(a=>`<div><div class="n">${a[0]}</div><span class="soft">${a[1]}</span></div>`).join('');
+  $('lg').innerHTML=L.length?L.map(x=>{const d=new Date(x.at);return `<div><div class="h"><b>${d.getMonth()+1}月${d.getDate()}日 ${esc(x.n)}</b><span>${hm(x.at)}から${hm(x.end)} ${dur(m(x))}</span></div><i style="width:${m(x)/mx*100}%"></i>${x.tr?`<details data-t="${x.id}"><summary>通った道を見る 約${Math.round(x.tr.slice(1).reduce((s,p,i)=>s+km(x.tr[i],p),0))}km</summary><div class="mp"></div></details>`:''}<div class="rw"><div class="seg">${[1,2,3].map(i=>`<button data-i="${x.id}" data-r="${i}" aria-pressed="${x.rate===i}">${RT[i]}</button>`).join('')}</div><button class="tr" data-x="${x.id}" aria-label="この記録を削除">${ic('trash')}</button></div></div>`}).join('')+'<p class="soft">時間は、眠る画面を始めてから起きるまでの長さです。実際に眠っていた時間を測ったものではありません。</p>':`<div class="emp">${ic('moon')}<b>まだ記録がありません</b><p class="soft">眠り終えると、時間がここに残ります。よく眠れたかも付けられます。</p><button data-h="1">おやすみ画面へ</button></div>`;
+  $('lundo').hidden=!lgone}
+$('lg').onclick=e=>{const d=e.target.dataset;if(d.h){go('home');return}if(d.r){const x=S.logs.find(q=>q.id===d.i);x.rate=x.rate===+d.r?0:+d.r}else if(d.x){const i=S.logs.findIndex(q=>q.id===d.x);lgone=[i,S.logs.splice(i,1)[0]];toast('記録を削除しました','取り消す',()=>$('lundo').click())}else return;save();drawLog()};
+$('lg').addEventListener('toggle',e=>{const x=S.logs.find(q=>q.id===e.target.dataset.t);if(x&&e.target.open)e.target.querySelector('.mp').innerHTML=mapSvg(x.tr,null,null,20).svg(x.tr)},true);
+$('lundo').onclick=()=>{S.logs.splice(lgone[0],0,lgone[1]);lgone=null;save();drawLog()};
+$('bed').oninput=e=>{if(!e.target.value)return;S.bed=e.target.value;draw()};
+// 眠る
+let wl,tick,brStart,endT;
+async function lock(){
+  try{wl=await navigator.wakeLock.request('screen');$('lock').textContent='画面をつけたままにしています'}
+  catch(e){$('lock').textContent='画面が自動で消えないよう、スマホの自動ロックをオフにしてください'}}
+const show=id=>{if(id!=='sleep'){try{sbig(false)}catch(e){}}if(id&&$('mdl').open)$('mdl').close();for(const o of ['sleep','ring','off','resume','ear'])$(o).hidden=o!==id;document.body.style.overflow=id?'hidden':'';$('scene').classList.toggle('off',id==='sleep'||id==='ring')};
+$('start').onclick=()=>{testOff();guard(begin)};
+// カーテン: 眠るときに閉め、起きたら開ける
+const still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;let cq=0;
+function curClose(then){const c=$('cur');clearTimeout(cq);if(still()){then();return}
+  c.className='now on';void c.offsetWidth;c.className='on shut';
+  cq=setTimeout(()=>{then();c.classList.add('dim');cq=setTimeout(()=>{c.className='now'},1150)},1750)}
+function curOpen(swap){const c=$('cur');clearTimeout(cq);if(still()){swap();return}
+  c.className='now on shut';void c.offsetWidth;swap();c.className='on';cq=setTimeout(()=>{c.className='now'},1700)}
+function begin(){
+  const now=Date.now(),p=plan(now),al=[];
+  if(bed())al.push({t:p.wake,k:'bed'});else{if(p.nap)al.push({t:p.wake,k:'nap'});al.push({t:p.end,k:'prep'},{t:p.arr-3*M,k:'last'})}p.brs.forEach(b=>b.w&&al.push({t:b.t,k:'rest'}));
+  play=null;const D=bed()?null:dest();if(S.gps&&WEB&&!bed())gstart();
+  S.run={d:D,al:al.filter(a=>a.t>now),arr:p.arr,stop:sn(),env:S.env,snd:S.snd,at:now,quiet:false};save();
+  playNoise();lock();curClose(()=>{if(S.run)enter();drawG2()})}
+function enter(b=1){brStart=b?Date.now():0;$('late').hidden=S.run.env==='bed';$('mute').hidden=!noise;$('warn').hidden=S.out!=='ear'||earOK;show('sleep');clearInterval(tick);tick=setInterval(step,1000);step()}
+function step(){
+  const R=S.run,now=Date.now();if(!R)return;
+  $('clk').textContent=$('rclk').textContent=hm(now);
+  if($('ring').hidden&&$('ear').hidden&&arriving(R,now)){R.nd=1;R.cur='prep';R.al=R.al.filter(a=>a.k==='last'||a.k==='rest');save();ring('prep');$('rs').textContent=`GPSの位置から見て、もうすぐ着きそうです。予定は${hm(R.arr)}到着です。`;return}
+  const nx=R.al.slice().sort((a,b)=>a.t-b.t)[0];
+  $('next').textContent=nx?`${hm(nx.t)}に起こします(あと${dur((nx.t-now)/M)})`:`${hm(R.arr)}に到着予定`;
+  const b=now-brStart;$('brt').textContent=b<3e5?(b%1e4<4e3?'吸って':'吐いて'):'';if(nx)$('sarc').setAttribute('stroke-dasharray',`${Math.min(100,Math.max(1,(now-R.at)/(nx.t-R.at)*100)).toFixed(1)} 100`);
+  if(S.fade&&noise&&now-R.at>S.fade*M){stopNoise(20);$('mute').hidden=true}
+  if(noise&&nx&&nx.t>now&&nx.t-now<=2e4){stopNoise(12);$('mute').hidden=true}
+  if($('ring').hidden&&$('ear').hidden&&nx&&now>=nx.t){
+    const due=R.al.filter(a=>a.t<=now).sort((a,b)=>b.t-a.t)[0];R.al=R.al.filter(a=>a.t>now);R.cur=due.k;save();ring(due.k)}
+  if(!$('off').hidden)$('os').textContent=now<R.arr?`${hm(R.arr)}到着予定。あと${dur((R.arr-now)/M)}です。`:'到着予定の時刻です。';
+  if(now>R.arr+30*M&&$('ring').hidden)finish()
+}
+function ring(k){
+  const R=S.run,s=R.stop;stopNoise(.02);
+  $('rt').textContent={bed:'起きる時刻です',nap:'仮眠はここまで',rest:'休憩の時間です',prep:s+'が近づいています',last:'まもなく'+s+'です'}[k];
+  $('rs').textContent=k==='rest'?'外へ出るなら、再出発の時刻を確かめて。':k==='bed'?'カーテンを開けて、光を浴びましょう。':`${hm(R.arr)}到着予定`;
+  $('snz').hidden=k==='last';show('ring');bell()}
+$('snz').onclick=()=>{hush();S.run.al.push({t:Date.now()+3*M,k:S.run.cur});save();enter()};
+$('up').onclick=()=>{hush();const R=S.run;if(!R){show(null);return}R.woke=Date.now();
+  if(R.cur==='bed'){curOpen(()=>{finish();go('log')});return}
+  if(R.cur==='nap'||R.cur==='rest'){if(R.cur==='rest'&&S.snd!=='none'){R.at=Date.now();playNoise()}const z=R.cur==='rest';save();enter(z);return}
+  $('ot').textContent=R.stop+'で降ります';for(const c of $('items').querySelectorAll('input'))c.checked=false;curOpen(()=>{show('off');step()})};
+$('ready').onclick=()=>{finish();go('log')};
+$('late').onclick=()=>{const R=S.run;R.al.forEach(a=>{if(a.k!=='nap')a.t+=10*M});R.arr+=10*M;save();step()};
+$('mute').onclick=()=>{stopNoise();$('mute').hidden=true};
+$('end').onclick=()=>{if($('end').dataset.s){curOpen(finish);return}$('end').dataset.s=1;$('end').textContent='もう一度押すと終了';clearTimeout(endT);endT=setTimeout(rst,4000)};
+const rst=()=>{delete $('end').dataset.s;$('end').textContent='終了'};
+function finish(){hush();clearInterval(tick);if(ac)stopNoise();rst();const R=S.run;if(R){const e=R.woke||Math.min(Date.now(),R.arr);if(e-R.at>=M){S.logs.unshift({id:uid(),at:R.at,end:e,n:R.env==='bed'?'ホテル・宿':R.stop+'行き',snd:R.snd,rate:0,tr:R.tr&&R.tr.length>2?R.tr:undefined});S.logs.length=Math.min(300,S.logs.length)}}
+  S.run=null;save();sbig(false);$('smap').hidden=true;$('sleep').classList.remove('mapon');try{wl&&wl.release()}catch(e){}wl=null;show(null);view();drawG2();if(!$('t-log').hidden)drawLog()}
+$('test').onclick=()=>{if(ringT)testOff();else guard(()=>{bell();$('test').textContent='アラームを止める'})};
+$('recon').onclick=()=>guard(()=>{$('warn').hidden=true},'sleep');
+$('res').onclick=()=>guard(()=>{lock();if(S.snd!=='none'&&(!S.fade||Date.now()-S.run.at<S.fade*M))playNoise();enter()},'resume');
+$('quit').onclick=finish;
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(S.run&&$('resume').hidden){lock();if(ac)audio();step()}else view()}});
+setInterval(()=>{scene();if(!S.run)view()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)scene()});
+
+const boot=d=>{merge(d);const d0=S.mem?{mem:S.mem}:null;if(S.run&&S.run.arr+30*M<Date.now())S.run=null;if(d0&&d0.mem){for(const k in d0.mem){const [a,b]=k.split('|');S.routes.push({id:uid(),a,b,min:d0.mem[k],deps:[]})}if(S.routes.length)S.cur=S.routes[0].id}
+  for(const k of ['mem','a','b'])delete S[k];
+  if(FI[S.snd])load(S.snd).catch(()=>{});
+  if(!E[S.env])S.env='bus';if(S.mode==='nap')S.mode='auto';
+  drawE();go('home');drawG();drawL();drawF();drawS();autoArr();drawB();draw();if(S.gps&&WEB&&!bed())gstart();if(S.run)show('resume');else{spkOK=S.spk;amS();if(!S.tip)setTimeout(()=>{if(!S.tip&&!S.run&&!S.draft&&$('ear').hidden){S.tip=true;save();toast('BGMと操作音を流せます','流す',()=>ambOn(true))}},1800);const t=new URLSearchParams(location.search).get('t');if(TB.some(x=>x[0]===t))go(t)}};
+const h=window.claude&&window.claude.hot;
+if(h&&h.snapshot)h.snapshot(()=>S);
+if(h&&h.ready)h.ready(boot);else boot(h&&h.data);
+}
+{
+const $=i=>document.getElementById(i),web=self===top&&location.protocol.startsWith('http'),app=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iP(hone|ad|od)/.test(navigator.userAgent);
+$('ins').textContent=!web?'この画面はClaudeの中で開いているため、スマホには入れられません。GitHub Pagesに置いたページをスマホで開くと、ここに追加の手順が出ます。':app?'ホーム画面から開いています。':ios?'Safariでこのページを開き、共有ボタンから「ホーム画面に追加」を選びます。':'ブラウザのメニューから「ホーム画面に追加」または「アプリをインストール」を選びます。';
+let ev;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;$('add').hidden=false});
+$('add').onclick=()=>{ev.prompt();$('add').hidden=true};
+if(web&&'serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(()=>{$('off6').hidden=false}).catch(()=>{});
+  $('save6').onclick=async()=>{$('save6').disabled=true;$('s6').textContent='保存しています。画面を開いたままお待ちください。';(await navigator.serviceWorker.ready).active.postMessage('bgm')};
+  navigator.serviceWorker.addEventListener('message',e=>{const n=e.data.bgm;$('save6').disabled=false;$('s6').textContent=n>=38?'すべて保存しました。通信がなくても流せます。':`${n}種類まで保存できました。通信のよい場所でもう一度押してください。`})}
+}
+</script></body></html>
